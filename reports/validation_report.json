@@ -1,0 +1,213 @@
+{
+  "coverage": {
+    "n_companies_configured": 171,
+    "n_companies_with_filings": 170,
+    "uncovered_tickers": [
+      "VYLR"
+    ],
+    "n_companies_scored": 170,
+    "n_filings_analyzed": 828,
+    "n_filings_in_manifest": 828,
+    "n_eligible_companies": 160,
+    "n_ineligible_companies": 10,
+    "total_characters_analyzed": 382152469,
+    "median_characters_per_filing": 401113,
+    "median_filings_per_company": 5.0,
+    "forms": {
+      "10-K": 757,
+      "20-F": 68,
+      "40-F": 3
+    },
+    "filing_years": {
+      "2022": 165,
+      "2023": 165,
+      "2024": 166,
+      "2025": 169,
+      "2026": 163
+    },
+    "countries": [
+      "CN",
+      "Canada",
+      "Germany",
+      "Netherlands",
+      "Sweden",
+      "Taiwan",
+      "US",
+      "United Kingdom"
+    ],
+    "sectors": [
+      "Communication Services",
+      "Consumer Discretionary",
+      "Consumer Staples",
+      "Energy",
+      "Financials",
+      "Health Care",
+      "Industrials",
+      "Information Technology",
+      "Materials",
+      "Real Estate",
+      "Utilities"
+    ]
+  },
+  "universe_sensitivity_spearman": 1.0,
+  "form_asymmetry": [
+    {
+      "form": "10-K",
+      "filings": 757,
+      "item7_detection_rate": 0.8824306472919419,
+      "item7_ai_mention_rate": 0.261558784676354,
+      "median_item7_mentions": 0.0
+    },
+    {
+      "form": "20-F",
+      "filings": 68,
+      "item7_detection_rate": 0.5882352941176471,
+      "item7_ai_mention_rate": 0.27941176470588236,
+      "median_item7_mentions": 0.0
+    },
+    {
+      "form": "40-F",
+      "filings": 3,
+      "item7_detection_rate": 0.0,
+      "item7_ai_mention_rate": 0.0,
+      "median_item7_mentions": 0.0
+    }
+  ],
+  "weight_sensitivity_spearman": {
+    "equal_weights": 0.9897791924487187,
+    "disclosure_heavy": 0.9987052992346608,
+    "investment_heavy": 0.998255818214241,
+    "mdna_heavy": 0.9966801918111396,
+    "governance_heavy": 0.9945988992600662
+  },
+  "construct_checks_spearman": {
+    "spearman_score_vs_total_mentions": 0.9835266615240484,
+    "spearman_score_vs_investment_mentions": 0.5562535672698976,
+    "spearman_score_vs_governance_mentions": 0.46600734905751856,
+    "spearman_disclosure_vs_item7_mentions": 0.529992992961814
+  },
+  "top_10": [
+    {
+      "ticker": "META",
+      "name": "Meta Platforms",
+      "country": "US",
+      "ai_strategy_score": 71.41068753580025
+    },
+    {
+      "ticker": "SAP",
+      "name": "SAP SE",
+      "country": "Germany",
+      "ai_strategy_score": 67.8361193979946
+    },
+    {
+      "ticker": "MSFT",
+      "name": "Microsoft",
+      "country": "US",
+      "ai_strategy_score": 63.256155708527686
+    },
+    {
+      "ticker": "BABA",
+      "name": "Alibaba Group Holding Ltd.",
+      "country": "CN",
+      "ai_strategy_score": 58.524150500844904
+    },
+    {
+      "ticker": "BIDU",
+      "name": "Baidu Inc.",
+      "country": "CN",
+      "ai_strategy_score": 54.67836257309941
+    },
+    {
+      "ticker": "PLTR",
+      "name": "Palantir Technologies",
+      "country": "US",
+      "ai_strategy_score": 50.53515011619827
+    },
+    {
+      "ticker": "FTNT",
+      "name": "Fortinet",
+      "country": "US",
+      "ai_strategy_score": 46.662457560085734
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "Alphabet Inc. (Class A)",
+      "country": "US",
+      "ai_strategy_score": 46.30090940675448
+    },
+    {
+      "ticker": "ADBE",
+      "name": "Adobe Inc.",
+      "country": "US",
+      "ai_strategy_score": 45.43785937568189
+    },
+    {
+      "ticker": "NVDA",
+      "name": "Nvidia",
+      "country": "US",
+      "ai_strategy_score": 45.33427388045568
+    }
+  ],
+  "bottom_10": [
+    {
+      "ticker": "DRI",
+      "name": "Darden Restaurants",
+      "country": "US",
+      "ai_strategy_score": 8.455585242349843
+    },
+    {
+      "ticker": "ORLY",
+      "name": "O'Reilly Automotive",
+      "country": "US",
+      "ai_strategy_score": 8.455585242349843
+    },
+    {
+      "ticker": "TRGP",
+      "name": "Targa Resources",
+      "country": "US",
+      "ai_strategy_score": 8.455585242349843
+    },
+    {
+      "ticker": "TXN",
+      "name": "Texas Instruments",
+      "country": "US",
+      "ai_strategy_score": 8.455585242349843
+    },
+    {
+      "ticker": "USB",
+      "name": "U.S. Bancorp",
+      "country": "US",
+      "ai_strategy_score": 8.455585242349843
+    },
+    {
+      "ticker": "WYNN",
+      "name": "Wynn Resorts",
+      "country": "US",
+      "ai_strategy_score": 5.334880313258237
+    },
+    {
+      "ticker": "APA",
+      "name": "APA Corporation",
+      "country": "US",
+      "ai_strategy_score": 0.0
+    },
+    {
+      "ticker": "COO",
+      "name": "Cooper Companies (The)",
+      "country": "US",
+      "ai_strategy_score": 0.0
+    },
+    {
+      "ticker": "PKG",
+      "name": "Packaging Corporation of America",
+      "country": "US",
+      "ai_strategy_score": 0.0
+    },
+    {
+      "ticker": "WST",
+      "name": "West Pharmaceutical Services",
+      "country": "US",
+      "ai_strategy_score": 0.0
+    }
+  ]
+}

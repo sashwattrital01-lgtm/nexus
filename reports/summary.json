@@ -1,0 +1,302 @@
+{
+  "companies_configured": 171,
+  "companies_with_filings": 170,
+  "companies_scored": 170,
+  "companies_eligible": 160,
+  "filings": 828,
+  "characters": 382152469,
+  "median_characters_per_filing": 401113,
+  "forms": {
+    "10-K": 757,
+    "20-F": 68,
+    "40-F": 3
+  },
+  "filing_years": {
+    "2022": 165,
+    "2023": 165,
+    "2024": 166,
+    "2025": 169,
+    "2026": 163
+  },
+  "countries": 8,
+  "sectors": 11,
+  "median_score": 27.17,
+  "top_10": [
+    {
+      "ticker": "META",
+      "name": "Meta Platforms",
+      "country": "US",
+      "sector": "Communication Services",
+      "ai_strategy_score": 71.41
+    },
+    {
+      "ticker": "SAP",
+      "name": "SAP SE",
+      "country": "Germany",
+      "sector": "Information Technology",
+      "ai_strategy_score": 67.84
+    },
+    {
+      "ticker": "MSFT",
+      "name": "Microsoft",
+      "country": "US",
+      "sector": "Information Technology",
+      "ai_strategy_score": 63.26
+    },
+    {
+      "ticker": "BABA",
+      "name": "Alibaba Group Holding Ltd.",
+      "country": "CN",
+      "sector": "Consumer Discretionary",
+      "ai_strategy_score": 58.52
+    },
+    {
+      "ticker": "BIDU",
+      "name": "Baidu Inc.",
+      "country": "CN",
+      "sector": "Communication Services",
+      "ai_strategy_score": 54.68
+    },
+    {
+      "ticker": "PLTR",
+      "name": "Palantir Technologies",
+      "country": "US",
+      "sector": "Information Technology",
+      "ai_strategy_score": 50.54
+    },
+    {
+      "ticker": "FTNT",
+      "name": "Fortinet",
+      "country": "US",
+      "sector": "Information Technology",
+      "ai_strategy_score": 46.66
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "Alphabet Inc. (Class A)",
+      "country": "US",
+      "sector": "Communication Services",
+      "ai_strategy_score": 46.3
+    },
+    {
+      "ticker": "ADBE",
+      "name": "Adobe Inc.",
+      "country": "US",
+      "sector": "Information Technology",
+      "ai_strategy_score": 45.44
+    },
+    {
+      "ticker": "NVDA",
+      "name": "Nvidia",
+      "country": "US",
+      "sector": "Information Technology",
+      "ai_strategy_score": 45.33
+    }
+  ],
+  "top_eligible": [
+    {
+      "ticker": "META",
+      "name": "Meta Platforms",
+      "country": "US",
+      "sector": "Communication Services",
+      "ai_strategy_score": 71.41
+    },
+    {
+      "ticker": "SAP",
+      "name": "SAP SE",
+      "country": "Germany",
+      "sector": "Information Technology",
+      "ai_strategy_score": 67.84
+    },
+    {
+      "ticker": "MSFT",
+      "name": "Microsoft",
+      "country": "US",
+      "sector": "Information Technology",
+      "ai_strategy_score": 63.26
+    },
+    {
+      "ticker": "BABA",
+      "name": "Alibaba Group Holding Ltd.",
+      "country": "CN",
+      "sector": "Consumer Discretionary",
+      "ai_strategy_score": 58.52
+    },
+    {
+      "ticker": "BIDU",
+      "name": "Baidu Inc.",
+      "country": "CN",
+      "sector": "Communication Services",
+      "ai_strategy_score": 54.68
+    },
+    {
+      "ticker": "PLTR",
+      "name": "Palantir Technologies",
+      "country": "US",
+      "sector": "Information Technology",
+      "ai_strategy_score": 50.54
+    },
+    {
+      "ticker": "FTNT",
+      "name": "Fortinet",
+      "country": "US",
+      "sector": "Information Technology",
+      "ai_strategy_score": 46.66
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "Alphabet Inc. (Class A)",
+      "country": "US",
+      "sector": "Communication Services",
+      "ai_strategy_score": 46.3
+    },
+    {
+      "ticker": "ADBE",
+      "name": "Adobe Inc.",
+      "country": "US",
+      "sector": "Information Technology",
+      "ai_strategy_score": 45.44
+    },
+    {
+      "ticker": "NVDA",
+      "name": "Nvidia",
+      "country": "US",
+      "sector": "Information Technology",
+      "ai_strategy_score": 45.33
+    }
+  ],
+  "china_mean_score": 34.6,
+  "us_mean_score": 27.43,
+  "sector_means": {
+    "Information Technology": 36.18,
+    "Communication Services": 35.3,
+    "Financials": 26.45,
+    "Consumer Discretionary": 24.49,
+    "Health Care": 23.52,
+    "Industrials": 22.19,
+    "Real Estate": 21.11,
+    "Utilities": 20.39,
+    "Consumer Staples": 18.43,
+    "Energy": 16.16,
+    "Materials": 15.59
+  },
+  "country_means": {
+    "Germany": 67.84,
+    "Netherlands": 43.53,
+    "United Kingdom": 40.46,
+    "Sweden": 38.49,
+    "CN": 34.6,
+    "Canada": 31.16,
+    "US": 27.43,
+    "Taiwan": 26.67
+  },
+  "biggest_movers": [
+    {
+      "ticker": "BABA",
+      "name": "Alibaba Group Holding Ltd.",
+      "first_year": 2022,
+      "last_year": 2026,
+      "delta": 290.0
+    },
+    {
+      "ticker": "AMD",
+      "name": "Advanced Micro Devices",
+      "first_year": 2022,
+      "last_year": 2026,
+      "delta": 179.0
+    },
+    {
+      "ticker": "META",
+      "name": "Meta Platforms",
+      "first_year": 2022,
+      "last_year": 2026,
+      "delta": 144.0
+    },
+    {
+      "ticker": "GDDY",
+      "name": "GoDaddy",
+      "first_year": 2022,
+      "last_year": 2026,
+      "delta": 143.0
+    },
+    {
+      "ticker": "QCOM",
+      "name": "Qualcomm",
+      "first_year": 2022,
+      "last_year": 2026,
+      "delta": 128.0
+    },
+    {
+      "ticker": "NOW",
+      "name": "ServiceNow",
+      "first_year": 2022,
+      "last_year": 2026,
+      "delta": 127.0
+    },
+    {
+      "ticker": "ADBE",
+      "name": "Adobe Inc.",
+      "first_year": 2022,
+      "last_year": 2026,
+      "delta": 127.0
+    },
+    {
+      "ticker": "SAP",
+      "name": "SAP SE",
+      "first_year": 2022,
+      "last_year": 2026,
+      "delta": 127.0
+    },
+    {
+      "ticker": "BIDU",
+      "name": "Baidu Inc.",
+      "first_year": 2022,
+      "last_year": 2026,
+      "delta": 123.0
+    },
+    {
+      "ticker": "CRM",
+      "name": "Salesforce",
+      "first_year": 2022,
+      "last_year": 2026,
+      "delta": 121.0
+    }
+  ],
+  "min_weight_sensitivity": 0.99,
+  "weight_sensitivity": {
+    "equal_weights": 0.9897791924487187,
+    "disclosure_heavy": 0.9987052992346608,
+    "investment_heavy": 0.998255818214241,
+    "mdna_heavy": 0.9966801918111396,
+    "governance_heavy": 0.9945988992600662
+  },
+  "construct_checks": {
+    "spearman_score_vs_total_mentions": 0.9835266615240484,
+    "spearman_score_vs_investment_mentions": 0.5562535672698976,
+    "spearman_score_vs_governance_mentions": 0.46600734905751856,
+    "spearman_disclosure_vs_item7_mentions": 0.529992992961814
+  },
+  "form_asymmetry": [
+    {
+      "form": "10-K",
+      "filings": 757,
+      "item7_detection_rate": 0.8824306472919419,
+      "item7_ai_mention_rate": 0.261558784676354,
+      "median_item7_mentions": 0.0
+    },
+    {
+      "form": "20-F",
+      "filings": 68,
+      "item7_detection_rate": 0.5882352941176471,
+      "item7_ai_mention_rate": 0.27941176470588236,
+      "median_item7_mentions": 0.0
+    },
+    {
+      "form": "40-F",
+      "filings": 3,
+      "item7_detection_rate": 0.0,
+      "item7_ai_mention_rate": 0.0,
+      "median_item7_mentions": 0.0
+    }
+  ]
+}

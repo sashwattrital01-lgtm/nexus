@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "Nexus: Global AI Strategy & Competitive Intelligence"
+abstract: "A reproducible platform that compares public companies on disclosed AI strategy depth using SEC EDGAR 10-K, 20-F, and 40-F annual filings, a transparent keyword and section-level NLP pipeline, and a weighted composite index across four active signals."
+authors:
+  - name: "Nexus Project"
+version: 0.1.0
+date-released: 2026-12-06
+license: MIT
+keywords:
+  - ai strategy
+  - competitive intelligence
+  - sec edgar
+  - nlp
+  - corporate disclosure
+  - china
+  - global
+references:
+  - type: dataset
+    title: "SEC EDGAR Company Filings"
+    authors:
+      - name: "U.S. Securities and Exchange Commission"
+    year: 2026
+    publisher:
+      name: "U.S. Securities and Exchange Commission"
+    url: "https://www.sec.gov/edgar"
+  - type: dataset
+    title: "List of S&P 500 companies"
+    authors:
+      - name: "Wikipedia contributors"
+    year: 2026
+    publisher:
+      name: "Wikipedia"
+    url: "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"

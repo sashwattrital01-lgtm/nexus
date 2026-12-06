@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus"
+version = "0.1.0"
+description = "Global AI Strategy & Competitive Intelligence Platform: comparing public companies on disclosed AI strategy depth from SEC annual filings."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Nexus Project" }]
+keywords = [
+  "ai-strategy",
+  "competitive-intelligence",
+  "sec-edgar",
+  "nlp",
+  "global-supply-chains",
+  "china",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "scikit-learn>=1.4",
+  "scipy>=1.11",
+  "pyarrow>=15.0",
+  "PyYAML>=6.0",
+  "joblib>=1.3",
+  "networkx>=3.2",
+  "requests>=2.31",
+  "beautifulsoup4>=4.12",
+  "lxml>=4.9",
+  "plotly>=5.0",
+  "matplotlib>=3.8",
+  "streamlit>=1.57",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.8",
+]

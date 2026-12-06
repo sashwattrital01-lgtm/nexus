@@ -1,0 +1,255 @@
+<div align="center">
+
+# Nexus
+
+### Global AI Strategy & Competitive Intelligence
+
+**A filing-based comparison of AI disclosure at 170 public companies, with a scorecard and links to the underlying reports.**
+
+[![CI](https://github.com/sashwattrital01-lgtm/nexus/actions/workflows/ci.yml/badge.svg)](https://github.com/sashwattrital01-lgtm/nexus/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/version-0.1.0-0F766E.svg)](CHANGELOG.md)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0F766E.svg)](https://www.python.org/)
+[![Data](https://img.shields.io/badge/data-SEC%20EDGAR-0F766E.svg)](docs/DATA_CARD.md)
+[![Streamlit](https://img.shields.io/badge/app-Streamlit-0F766E.svg)](src/nexus/dashboard/app.py)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0F766E.svg)](LICENSE)
+
+[Case study](docs/CASE_STUDY.md) · [Executive brief](reports/Nexus_Executive_Brief.pdf) · [Data card](docs/DATA_CARD.md) · [Model card](docs/MODEL_CARD.md) · [Validation](docs/VALIDATION_PROTOCOL.md)
+
+</div>
+
+> Which competitors deserve a closer read before a strategy review? Nexus ranks their latest annual filings by AI language and lets an analyst inspect the filing behind each score.
+
+![Nexus cockpit](docs/assets/dashboard.png)
+
+*The Streamlit cockpit, rendered from committed pipeline artifacts. Every number is reproducible.*
+
+## At a glance
+
+| Dimension | Nexus | Context |
+|---|---:|---|
+| Companies scored | **170 of 171** | 8 countries, 11 sectors. Vylor had no eligible annual filing. |
+| Filings | **828** | 10-K / 20-F / 40-F, filed 2022–2026 |
+| Text processed | **382,152,469** | Characters after HTML stripping |
+| Active signals | **4** | Disclosure, investment, MD&A, governance |
+| Scoring | **0–100** | Min-max normalized weighted composite |
+| Top company | **META** | Meta Platforms, score 71.41 |
+| Median score | **27.17** | Sample-relative |
+| Weight sensitivity | **0.990** | Minimum Spearman ρ across 5 alternative weightings |
+| Tests | **30** | Config, ingestion, NLP, scoring and release-artifact checks |
+| Data cost | **$0** | Public SEC EDGAR; no API key |
+
+**Scope:** 170 scored companies · 828 annual filings · 5 filing years · 5 cockpit views · 5-page PDF. The score measures **what the company disclosed**. Capability and financial impact require separate evidence.
+
+---
+
+## The problem
+
+"AI strategy" is now a board-level claim and an investor narrative. But the
+evidence is scattered across annual reports that run 100–400 pages each. A
+strategy team cannot read 171 companies by hand, and news sentiment rewards
+press releases rather than commitments.
+
+The useful questions are:
+
+- **Who actually describes an AI strategy** — in the business section, not just
+  the risk factors?
+- **Who is accelerating?** Is AI disclosure rising year over year?
+- **How does a company compare** with its sector and country peers?
+- **Can a claim be checked?** Every score should trace to a public accession
+  number.
+
+Nexus answers those questions with a four-stage pipeline:
+
+1. **Ingest** annual filings from SEC EDGAR (10-K for US issuers, 20-F for
+   foreign private issuers, 40-F for Canadian MJDS issuers).
+2. **Extract** AI, investment, and governance language, with section-level
+   counts for Business, Risk Factors, and MD&A.
+3. **Score** each company on four normalized signals and rank it globally and
+   within its sector.
+4. **Explain** the result in a five-view cockpit, a five-page PDF, and a
+   validation report.
+
+---
+
+## What the data shows
+
+Meta leads at **71.41**, followed by SAP (**67.84**) and Microsoft (**63.26**). Meta's latest filing contains 19 matches for investment language. SAP's contains 53 AI mentions in the detected operating review. The two filings reach high scores through different signals. [Scorecard](reports/company_scores.csv)
+
+Alibaba records the largest increase in mentions per filing, from **24 in 2022 to 314 in 2026**. Open its filings side by side to see how its cloud investment and product narrative changed. [Disclosure trajectories](reports/company_trajectories.csv)
+
+All five alternative weightings produced rank correlations of at least **0.990** when rounded to three decimals. The score also correlates strongly with raw AI mentions (ρ = **0.984**). Filing length, risk language and section detection therefore matter when interpreting a rank. [Validation results](reports/validation_summary.md)
+
+---
+
+## How the score works
+
+The composite is deliberately simple and inspectable:
+
+```
+score = 100 × (0.444 × disclosure
+             + 0.278 × investment
+             + 0.167 × MD&A
+             + 0.111 × governance)
+```
+
+| Signal | Raw input | Configured weight | Effective weight |
+|---|---|---:|---:|
+| Disclosure depth | `log1p(total AI keyword mentions)` | 0.40 | 0.444 |
+| Investment intensity | AI investment/spend pattern matches | 0.25 | 0.278 |
+| MD&A emphasis | AI mentions in Item 7 | 0.15 | 0.167 |
+| Governance mention | AI ethics/governance pattern matches | 0.10 | 0.111 |
+| Patent output | AI patent count | 0.10 | **excluded** |
+
+The configured weights sum to 1.0 only when patent data is present. At v0.1.0
+there is no patent feed, so the patent weight is removed and the remaining
+weights are renormalized. A placeholder 0.5 would have quietly compressed every
+score; excluding it is the honest choice. See
+[ADR 0003](docs/adr/0003-exclude-placeholder-signals.md).
+
+**What the score is not:** a measure of AI capability, revenue impact, model
+quality, or stock returns. It is a measure of what a company tells regulators,
+normalized against its peers. The dashboard says this in every view.
+
+---
+
+## The data
+
+| Source | Coverage | Use |
+|---|---|---|
+| [SEC EDGAR company tickers](https://www.sec.gov/files/company_tickers.json) | ~10,000 issuers | Ticker → CIK mapping |
+| [SEC submissions API](https://data.sec.gov/submissions/) | Per company | Filing index and accession numbers |
+| [SEC Archives](https://www.sec.gov/edgar) | Per filing | 10-K / 20-F / 40-F primary documents |
+| [S&P 500 constituent list](https://en.wikipedia.org/wiki/List_of_S%26P_500_companies) | 503 companies | Stratified universe + CIKs |
+
+The universe is **stratified, not exhaustive**: a fixed-seed sample across 11
+sectors, force-included AI leaders (Microsoft, Amazon, Meta, Nvidia, Tesla,
+Oracle, and others), 10 Chinese ADRs, and 6 global comparators (SAP, ASML, TSMC,
+Shopify, Spotify, Arm). A global AI index without the largest AI spenders would
+not be credible.
+
+EDGAR provides public access to the source filings. The repository includes filing identifiers, dates, forms, text lengths and derived counts. Raw issuer text stays in the local cache.
+No paywalled, scraped-behind-login, or licensed data is used. See the
+[data card](docs/DATA_CARD.md) for biases, including survivorship bias from
+current index membership and weaker section parsing on 20-F filings.
+
+---
+
+## Validation
+
+The score has no external ground truth, so validation tests robustness rather
+than accuracy:
+
+- **Weight sensitivity** — rerun under five alternative weightings and compare
+  rankings with Spearman's ρ.
+- **Construct checks** — does the score correlate with the raw mention counts it
+  claims to aggregate?
+- **Manual audit** — read the top and bottom companies for keyword stuffing.
+- **Coverage audit** — configured vs scored companies, forms, years, and
+  ineligible firms.
+- **Reproducibility** — identical outputs on repeat runs.
+
+The validation script produces the quantitative tables. The case study records the separate review of filing passages. [Validation tables](reports/validation_summary.md) · [Case study](docs/CASE_STUDY.md)
+
+---
+
+## Quickstart
+
+```powershell
+# From the cloned Nexus repository
+$env:PYTHONPATH = "src"
+
+# Install
+python -m pip install -e ".[dev]"
+
+# Reproduce the scorecard and brief offline from committed filing-level signals
+python scripts/train_model.py --config configs/base.yaml
+python scripts/validate.py --config configs/base.yaml
+python scripts/make_report.py --config configs/base.yaml
+python scripts/summarize.py
+
+# Cockpit
+python -m streamlit run src/nexus/dashboard/app.py
+```
+
+To repeat extraction from source, set `SEC_USER_AGENT` to your organization and contact email. Run `python scripts/download_data.py --workers 8`, then `python scripts/build_features.py` before the scoring commands above. Use the committed universe to reproduce this release. EDGAR may add later filings.
+
+### Docker
+
+```bash
+docker build -t nexus .
+docker run -p 8501:8501 nexus
+```
+
+The image ships the committed scorecard and reports; it does not re-download
+filings at startup.
+
+---
+
+## Repository structure
+
+```text
+nexus/
+├── configs/               base.yaml, universe.csv
+├── data/
+│   ├── raw/               filing text (git-ignored) + manifest
+│   └── processed/         nlp_signals.parquet
+├── docs/                  data card, model card, validation, business case, ADRs
+├── reports/               scorecard, trajectories, validation, PDF, manifest
+├── scripts/               universe, download, features, train, validate, report
+├── src/nexus/
+│   ├── data/              SEC ingestion
+│   ├── nlp/               section + keyword extraction
+│   ├── scoring/           composite index
+│   ├── reporting/         PDF builder
+│   └── dashboard/         Streamlit cockpit
+├── tests/                 30 tests
+├── Dockerfile
+├── Makefile
+└── run.ps1
+```
+
+---
+
+## Cockpit views
+
+1. **Overview** — headline stats, top 10, full scorecard.
+2. **Company detail** — score, percentiles, signal breakdown, raw counts.
+3. **Competitive landscape** — mean score by sector and country, US vs China.
+4. **Disclosure momentum** — largest movers between first and last year.
+5. **Methodology** — formula, data sources, and explicit limits.
+
+---
+
+## Roadmap
+
+- **Patents.** Integrate USPTO PatentsView counts to restore the fifth signal.
+- **Hiring.** Add a public ATS feed for a subset of companies and validate it
+  against the disclosure measure.
+- **Embeddings.** Use sentence embeddings as a recall check on the keyword
+  dictionary, not as a replacement without labels.
+- **Time series.** Extend trajectories into a company-year panel with
+  fixed-effects controls for filing length and sector.
+- **Non-English filings.** Add Chinese and European annual reports with a
+  language-specific dictionary.
+
+---
+
+## Documentation
+
+- [Case study](docs/CASE_STUDY.md) — the narrative, including what failed.
+- [Data card](docs/DATA_CARD.md) — provenance, transformations, biases.
+- [Model card](docs/MODEL_CARD.md) — formula, weights, intended use.
+- [Validation protocol](docs/VALIDATION_PROTOCOL.md) — tests and pass criteria.
+- [Business case](docs/BUSINESS_CASE.md) — users, value, pricing hypotheses.
+- [Architecture](docs/ARCHITECTURE.md) — stages, modules, extension points.
+- [ADRs](docs/adr/) — three decisions and their trade-offs.
+
+---
+
+## Citation and license
+
+The MIT license covers the project code. EDGAR hosts the issuer filings. If you use this project,
+see [CITATION.cff](CITATION.cff).
+
+**Not investment advice.** Nexus is a research instrument and a portfolio
+project. Scores reflect disclosed language, not company performance.

@@ -1,0 +1,169 @@
+ticker,first_year,last_year,first_mentions_per_filing,last_mentions_per_filing,delta,pct_change,n_years,name,country,sector
+BABA,2022,2026,24.0,314.0,290.0,1208.3333333333335,5,Alibaba Group Holding Ltd.,CN,Consumer Discretionary
+AMD,2022,2026,17.0,196.0,179.0,1052.9411764705883,5,Advanced Micro Devices,US,Information Technology
+META,2022,2026,12.0,156.0,144.0,1200.0,5,Meta Platforms,US,Communication Services
+GDDY,2022,2026,1.0,144.0,143.0,14300.0,5,GoDaddy,US,Information Technology
+QCOM,2022,2026,23.0,151.0,128.0,556.5217391304348,5,Qualcomm,US,Information Technology
+NOW,2022,2026,17.0,144.0,127.0,747.0588235294118,5,ServiceNow,US,Information Technology
+ADBE,2022,2026,43.0,170.0,127.0,295.3488372093023,5,Adobe Inc.,US,Information Technology
+SAP,2022,2026,17.0,144.0,127.0,747.0588235294118,5,SAP SE,Germany,Information Technology
+BIDU,2022,2026,198.0,321.0,123.0,62.121212121212125,5,Baidu Inc.,CN,Communication Services
+CRM,2022,2026,17.0,138.0,121.0,711.7647058823529,5,Salesforce,US,Information Technology
+ORCL,2022,2026,10.0,129.0,119.0,1190.0,5,Oracle Corporation,US,Information Technology
+ANET,2022,2026,10.0,128.0,118.0,1180.0,5,Arista Networks,US,Information Technology
+WDAY,2022,2026,12.0,129.0,117.0,975.0,5,"Workday, Inc.",US,Information Technology
+ASML,2022,2026,18.0,134.0,116.0,644.4444444444445,5,ASML Holding N.V.,Netherlands,Information Technology
+MSFT,2022,2026,42.0,158.0,116.0,276.1904761904762,5,Microsoft,US,Information Technology
+GOOGL,2022,2026,13.0,127.0,114.0,876.923076923077,5,Alphabet Inc. (Class A),US,Communication Services
+CRWD,2022,2026,24.0,134.0,110.0,458.3333333333333,5,CrowdStrike,US,Information Technology
+DELL,2022,2026,7.0,112.0,105.0,1500.0,5,Dell Technologies,US,Information Technology
+ACGL,2022,2026,0.0,102.0,102.0,,5,Arch Capital Group,US,Financials
+CDNS,2022,2026,9.0,107.0,98.0,1088.888888888889,5,Cadence Design Systems,US,Information Technology
+PLTR,2022,2026,10.0,106.0,96.0,960.0,5,Palantir Technologies,US,Information Technology
+FFIV,2022,2026,10.0,105.0,95.0,950.0,5,"F5, Inc.",US,Information Technology
+ACN,2022,2026,12.0,105.0,93.0,775.0,5,Accenture,US,Information Technology
+ADI,2022,2026,1.0,93.0,92.0,9200.0,5,Analog Devices,US,Information Technology
+NWS,2022,2026,0.0,92.0,92.0,,5,News Corp (Class B),US,Communication Services
+CSCO,2022,2026,6.0,92.0,86.0,1433.3333333333335,5,Cisco,US,Information Technology
+MU,2022,2026,9.0,94.0,85.0,944.4444444444445,5,Micron Technology,US,Information Technology
+NTAP,2022,2026,5.0,89.0,84.0,1680.0,5,NetApp,US,Information Technology
+SMCI,2022,2026,7.0,91.0,84.0,1200.0,4,Supermicro,US,Information Technology
+IQV,2022,2026,1.0,82.0,81.0,8100.0,5,IQVIA,US,Health Care
+NVDA,2022,2026,106.0,187.0,81.0,76.41509433962264,5,Nvidia,US,Information Technology
+FTNT,2022,2026,12.0,91.0,79.0,658.3333333333333,5,Fortinet,US,Information Technology
+INTU,2022,2026,24.0,102.0,78.0,325.0,5,Intuit,US,Information Technology
+MCHP,2022,2026,2.0,78.0,76.0,3800.0,5,Microchip Technology,US,Information Technology
+AVGO,2022,2025,7.0,81.0,74.0,1057.142857142857,4,Broadcom,US,Information Technology
+NTES,2022,2026,24.0,98.0,74.0,308.33333333333337,5,NetEase Inc.,CN,Communication Services
+OKTA,2022,2026,0.0,71.0,71.0,,5,"Okta, Inc.",US,Information Technology
+ADP,2022,2026,8.0,78.0,70.0,875.0,5,Automatic Data Processing,US,Industrials
+AXON,2022,2026,2.0,70.0,68.0,3400.0,5,Axon Enterprise,US,Industrials
+MRVL,2022,2026,1.0,69.0,68.0,6800.0,5,Marvell Technology,US,Information Technology
+AAPL,2022,2026,0.0,67.0,67.0,,5,Apple Inc.,US,Information Technology
+BILI,2022,2026,15.0,79.0,64.0,426.6666666666667,5,Bilibili Inc.,CN,Communication Services
+APP,2022,2026,0.0,64.0,64.0,,5,AppLovin,US,Communication Services
+TRMB,2022,2026,2.0,65.0,63.0,3150.0,5,Trimble Inc.,US,Information Technology
+FICO,2022,2026,19.0,79.0,60.0,315.7894736842105,5,Fair Isaac,US,Information Technology
+ARM,2024,2026,43.0,103.0,60.0,139.53488372093022,3,Arm Holdings plc,United Kingdom,Information Technology
+BKNG,2022,2026,2.0,61.0,59.0,2950.0,5,Booking Holdings,US,Consumer Discretionary
+DDOG,2022,2026,6.0,65.0,59.0,983.3333333333334,5,Datadog,US,Information Technology
+SPOT,2022,2026,0.0,58.0,58.0,,5,Spotify Technology S.A.,Sweden,Communication Services
+TCOM,2022,2026,16.0,71.0,55.0,343.75,5,Trip.com Group Ltd.,CN,Consumer Discretionary
+MRSH,2022,2026,3.0,57.0,54.0,1800.0,5,Marsh McLennan,US,Financials
+SHOP,2022,2026,0.0,54.0,54.0,,5,Shopify Inc.,Canada,Information Technology
+SNPS,2022,2025,11.0,64.0,53.0,481.8181818181818,4,Synopsys,US,Information Technology
+TSLA,2022,2026,6.0,58.0,52.0,866.6666666666666,5,"Tesla, Inc.",US,Consumer Discretionary
+KLAC,2022,2026,3.0,54.0,51.0,1700.0,5,KLA Corporation,US,Information Technology
+CHRW,2022,2026,1.0,52.0,51.0,5100.0,5,C.H. Robinson,US,Industrials
+ARES,2022,2026,16.0,67.0,51.0,318.75,5,Ares Management,US,Financials
+MA,2022,2026,12.0,62.0,50.0,416.6666666666667,5,Mastercard,US,Financials
+COHR,2022,2026,0.0,49.0,49.0,,5,Coherent Corp.,US,Information Technology
+IT,2022,2026,0.0,47.0,47.0,,5,Gartner,US,Information Technology
+ON,2022,2026,1.0,48.0,47.0,4700.0,5,ON Semiconductor,US,Information Technology
+GS,2022,2026,0.0,46.0,46.0,,5,Goldman Sachs,US,Financials
+P,2022,2026,6.0,50.0,44.0,733.3333333333333,5,Everpure,US,Information Technology
+AJG,2022,2026,4.0,47.0,43.0,1075.0,5,Arthur J. Gallagher & Co.,US,Financials
+MSI,2022,2026,27.0,70.0,43.0,159.25925925925927,5,Motorola Solutions,US,Information Technology
+ALGN,2022,2026,1.0,43.0,42.0,4200.0,5,Align Technology,US,Health Care
+TFC,2022,2026,0.0,41.0,41.0,,5,Truist Financial,US,Financials
+RL,2022,2026,0.0,39.0,39.0,,5,Ralph Lauren Corporation,US,Consumer Discretionary
+TPR,2022,2026,0.0,39.0,39.0,,5,"Tapestry, Inc.",US,Consumer Discretionary
+C,2022,2026,0.0,38.0,38.0,,5,Citigroup,US,Financials
+AXP,2022,2026,10.0,47.0,37.0,370.0,5,American Express,US,Financials
+AMZN,2022,2026,7.0,43.0,36.0,514.2857142857143,5,Amazon,US,Consumer Discretionary
+MCK,2022,2026,0.0,36.0,36.0,,5,McKesson,US,Health Care
+DGX,2022,2026,4.0,40.0,36.0,900.0,5,Quest Diagnostics,US,Health Care
+TER,2022,2026,3.0,39.0,36.0,1200.0,5,Teradyne,US,Information Technology
+AMAT,2022,2025,3.0,37.0,34.0,1133.3333333333335,4,Applied Materials,US,Information Technology
+BAX,2022,2026,0.0,34.0,34.0,,5,Baxter International,US,Health Care
+CDW,2022,2026,4.0,38.0,34.0,850.0,5,CDW Corporation,US,Information Technology
+AMGN,2022,2026,0.0,34.0,34.0,,5,Amgen,US,Health Care
+BDX,2022,2026,0.0,33.0,33.0,,5,Becton Dickinson,US,Health Care
+SWKS,2022,2026,0.0,32.0,32.0,,5,Skyworks Solutions,US,Information Technology
+VRSN,2022,2026,0.0,29.0,29.0,,5,Verisign,US,Information Technology
+FOX,2022,2026,0.0,26.0,26.0,,5,Fox Corporation (Class B),US,Communication Services
+SOLV,2025,2026,4.0,29.0,25.0,625.0,2,Solventum,US,Health Care
+CNC,2022,2026,5.0,30.0,25.0,500.0,5,Centene Corporation,US,Health Care
+LULU,2022,2026,0.0,25.0,25.0,,5,Lululemon Athletica,US,Consumer Discretionary
+KKR,2022,2026,0.0,24.0,24.0,,5,KKR & Co.,US,Financials
+FSLR,2022,2026,0.0,24.0,24.0,,5,First Solar,US,Information Technology
+UBER,2022,2026,6.0,30.0,24.0,400.0,5,Uber,US,Industrials
+VTR,2022,2026,0.0,24.0,24.0,,5,Ventas,US,Real Estate
+MPWR,2022,2026,0.0,23.0,23.0,,5,Monolithic Power Systems,US,Information Technology
+TSM,2022,2026,8.0,31.0,23.0,287.5,5,Taiwan Semiconductor Manufacturing Co.,Taiwan,Information Technology
+TEL,2022,2026,0.0,22.0,22.0,,5,TE Connectivity,US,Information Technology
+CPRT,2022,2026,1.0,22.0,21.0,2100.0,5,Copart,US,Industrials
+MTB,2022,2026,0.0,21.0,21.0,,5,M&T Bank,US,Financials
+IRM,2022,2026,2.0,23.0,21.0,1050.0,5,Iron Mountain,US,Real Estate
+JBL,2022,2026,0.0,21.0,21.0,,5,Jabil,US,Information Technology
+BEN,2022,2026,0.0,20.0,20.0,,5,Franklin Resources,US,Financials
+ALB,2022,2026,0.0,20.0,20.0,,5,Albemarle Corporation,US,Materials
+DASH,2022,2026,0.0,20.0,20.0,,5,DoorDash,US,Consumer Discretionary
+PEG,2022,2026,0.0,20.0,20.0,,5,Public Service Enterprise Group,US,Utilities
+RVTY,2022,2026,0.0,19.0,19.0,,5,Revvity,US,Health Care
+SYK,2022,2026,2.0,21.0,19.0,950.0,5,Stryker Corporation,US,Health Care
+SPG,2022,2026,0.0,19.0,19.0,,5,Simon Property Group,US,Real Estate
+PNC,2022,2026,4.0,23.0,19.0,475.0,5,PNC Financial Services,US,Financials
+HAS,2022,2026,0.0,18.0,18.0,,5,Hasbro,US,Consumer Discretionary
+UNH,2022,2026,0.0,18.0,18.0,,5,UnitedHealth Group,US,Health Care
+TMO,2022,2026,0.0,18.0,18.0,,5,Thermo Fisher Scientific,US,Health Care
+BBY,2022,2026,4.0,21.0,17.0,425.0,5,Best Buy,US,Consumer Discretionary
+EVRG,2022,2026,0.0,16.0,16.0,,5,Evergy,US,Utilities
+A,2022,2025,6.0,22.0,16.0,266.66666666666663,4,Agilent Technologies,US,Health Care
+APH,2022,2026,0.0,16.0,16.0,,5,Amphenol,US,Information Technology
+MDLZ,2022,2026,0.0,16.0,16.0,,5,Mondelez International,US,Consumer Staples
+DLTR,2022,2026,0.0,16.0,16.0,,5,Dollar Tree,US,Consumer Staples
+DIS,2022,2026,0.0,15.0,15.0,,5,Walt Disney Company (The),US,Communication Services
+MAR,2022,2026,0.0,15.0,15.0,,5,Marriott International,US,Consumer Discretionary
+KEYS,2022,2025,11.0,26.0,15.0,136.36363636363635,4,Keysight Technologies,US,Information Technology
+BMY,2022,2026,0.0,14.0,14.0,,5,Bristol Myers Squibb,US,Health Care
+LI,2022,2026,6.0,19.0,13.0,216.66666666666666,5,Li Auto Inc.,CN,Consumer Discretionary
+CHTR,2022,2026,0.0,13.0,13.0,,5,Charter Communications,US,Communication Services
+STT,2022,2026,4.0,17.0,13.0,325.0,5,State Street Corporation,US,Financials
+ETN,2022,2026,0.0,13.0,13.0,,5,Eaton Corporation,US,Industrials
+MTD,2022,2026,0.0,12.0,12.0,,5,Mettler Toledo,US,Health Care
+NEM,2022,2026,0.0,12.0,12.0,,5,Newmont,US,Materials
+FANG,2022,2026,0.0,12.0,12.0,,5,Diamondback Energy,US,Energy
+DOV,2022,2026,2.0,14.0,12.0,600.0,5,Dover Corporation,US,Industrials
+GLW,2022,2026,0.0,12.0,12.0,,5,Corning Inc.,US,Information Technology
+JNJ,2022,2026,0.0,12.0,12.0,,5,Johnson & Johnson,US,Health Care
+ULTA,2022,2026,2.0,13.0,11.0,550.0,5,Ulta Beauty,US,Consumer Discretionary
+PDD,2022,2026,3.0,14.0,11.0,366.66666666666663,5,PDD Holdings Inc.,CN,Consumer Discretionary
+MNST,2022,2026,0.0,11.0,11.0,,5,Monster Beverage,US,Consumer Staples
+GNRC,2022,2026,0.0,10.0,10.0,,5,Generac,US,Industrials
+KO,2022,2026,1.0,11.0,10.0,1000.0,5,Coca-Cola Company (The),US,Consumer Staples
+GPC,2022,2026,0.0,9.0,9.0,,5,Genuine Parts Company,US,Consumer Discretionary
+YUMC,2022,2026,5.0,14.0,9.0,180.0,5,Yum China Holdings Inc.,CN,Consumer Discretionary
+NIO,2022,2026,8.0,17.0,9.0,112.5,5,NIO Inc.,CN,Consumer Discretionary
+SRE,2022,2026,0.0,9.0,9.0,,5,Sempra,US,Utilities
+DG,2022,2026,0.0,8.0,8.0,,5,Dollar General,US,Consumer Staples
+ALL,2022,2026,0.0,8.0,8.0,,5,Allstate,US,Financials
+FE,2022,2026,0.0,8.0,8.0,,5,FirstEnergy,US,Utilities
+NDSN,2022,2025,0.0,8.0,8.0,,4,Nordson Corporation,US,Industrials
+VRTX,2022,2026,0.0,8.0,8.0,,5,Vertex Pharmaceuticals,US,Health Care
+SLB,2022,2026,5.0,13.0,8.0,160.0,5,Schlumberger,US,Energy
+ECL,2022,2026,1.0,9.0,8.0,800.0,5,Ecolab,US,Materials
+ERIE,2022,2026,0.0,6.0,6.0,,5,Erie Indemnity,US,Financials
+BKR,2022,2026,34.0,40.0,6.0,17.647058823529413,5,Baker Hughes,US,Energy
+SJM,2022,2026,0.0,6.0,6.0,,5,J.M. Smucker Company (The),US,Consumer Staples
+CMG,2022,2026,0.0,5.0,5.0,,5,Chipotle Mexican Grill,US,Consumer Discretionary
+KHC,2022,2026,1.0,6.0,5.0,500.0,5,Kraft Heinz,US,Consumer Staples
+LMT,2022,2026,1.0,6.0,5.0,500.0,5,Lockheed Martin,US,Industrials
+GL,2022,2026,0.0,4.0,4.0,,5,Globe Life,US,Financials
+FIX,2022,2026,0.0,4.0,4.0,,5,Comfort Systems USA,US,Industrials
+LVS,2022,2026,0.0,3.0,3.0,,5,Las Vegas Sands,US,Consumer Discretionary
+GE,2022,2026,2.0,5.0,3.0,150.0,5,GE Aerospace,US,Industrials
+MAA,2022,2026,0.0,3.0,3.0,,5,Mid-America Apartment Communities,US,Real Estate
+USB,2022,2026,0.0,2.0,2.0,,5,U.S. Bancorp,US,Financials
+TXN,2022,2026,0.0,2.0,2.0,,5,Texas Instruments,US,Information Technology
+ORLY,2022,2026,0.0,2.0,2.0,,5,O'Reilly Automotive,US,Consumer Discretionary
+TKO,2024,2026,3.0,5.0,2.0,66.66666666666666,3,TKO Group Holdings,US,Communication Services
+DRI,2022,2026,0.0,2.0,2.0,,5,Darden Restaurants,US,Consumer Discretionary
+TRGP,2022,2026,0.0,2.0,2.0,,5,Targa Resources,US,Energy
+WYNN,2022,2026,0.0,1.0,1.0,,5,Wynn Resorts,US,Consumer Discretionary
+APA,2022,2026,0.0,0.0,0.0,,5,APA Corporation,US,Energy
+COO,2022,2025,0.0,0.0,0.0,,4,Cooper Companies (The),US,Health Care
+PKG,2022,2026,0.0,0.0,0.0,,5,Packaging Corporation of America,US,Materials
+WST,2022,2026,0.0,0.0,0.0,,5,West Pharmaceutical Services,US,Health Care
+GD,2022,2026,8.0,6.0,-2.0,-25.0,5,General Dynamics,US,Industrials
+JD,2022,2026,68.0,61.0,-7.0,-10.294117647058822,5,JD.com Inc.,CN,Consumer Discretionary
