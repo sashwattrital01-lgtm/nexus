@@ -38,7 +38,7 @@ SEC EDGAR
 | `src/nexus/nlp/extract.py` | Section splitting, keyword counts, investment/governance patterns |
 | `src/nexus/scoring/composite.py` | Normalization, weight handling, percentiles, scorecard |
 | `src/nexus/reporting/pdf.py` | Five-page matplotlib brief |
-| `src/nexus/dashboard/app.py` | Five-view Streamlit cockpit |
+| `src/nexus/dashboard/app.py` | Six-view Streamlit cockpit |
 | `scripts/build_universe.py` | Rebuild `configs/universe.csv` from public sources |
 | `scripts/download_data.py` | CLI for stage 1 (supports `--workers`) |
 | `scripts/build_features.py` | CLI for stage 2 |

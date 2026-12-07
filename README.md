@@ -89,7 +89,7 @@ The workspace runs from a committed research bundle. It checks the bundle agains
 
 Meta leads at **71.41**, followed by SAP (**67.84**) and Microsoft (**63.26**). Meta's latest filing contains 19 matches for investment language. SAP's contains 53 AI mentions in the detected operating review. The two filings reach high scores through different signals. [Scorecard](reports/company_scores.csv)
 
-Alibaba records the largest increase in mentions per filing, from **24 in 2022 to 314 in 2026**. Open its filings side by side to see how its cloud investment and product narrative changed. [Disclosure trajectories](reports/company_trajectories.csv)
+AMD records the largest increase in AI mentions per 100,000 characters (**5.2 → 53.1, +47.9**), ahead of Adobe (+40.4) and ServiceNow (+38.1). Among Chinese issuers, Alibaba gains most (**2.3 → 25.7, +23.5**), followed by Baidu (+10.5). Open the filings side by side to see how the cloud, model and product narratives changed. [Disclosure trajectories](reports/company_trajectories.csv)
 
 All five alternative weightings produced rank correlations of at least **0.990** when rounded to three decimals. The score also correlates strongly with raw AI mentions (ρ = **0.984**). Filing length, risk language and section detection therefore matter when interpreting a rank. [Validation results](reports/validation_summary.md)
 

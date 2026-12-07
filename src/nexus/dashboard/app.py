@@ -321,8 +321,8 @@ def page_momentum(trajectories: pd.DataFrame) -> None:
         '<div class="nx-title">Who is accelerating on AI?</div>', unsafe_allow_html=True
     )
     st.markdown(
-        '<div class="nx-sub">Change in AI mentions per filing between each '
-        "company's first and last observed filing years. This is disclosure "
+        '<div class="nx-sub">Change in AI mentions per 100,000 characters between '
+        "each company's first and last observed filing years. This is disclosure "
         "momentum, not AI performance.</div>",
         unsafe_allow_html=True,
     )
@@ -348,7 +348,7 @@ def page_momentum(trajectories: pd.DataFrame) -> None:
         color="delta",
         color_continuous_scale=["#FECDD3", "#F8FAFC", TEAL],
         color_continuous_midpoint=0,
-        labels={"delta": "Change in AI mentions per filing", "ticker": ""},
+        labels={"delta": "Change in AI mentions per 100k characters", "ticker": ""},
         hover_data=["name", "first_year", "last_year"],
     )
     fig.update_layout(
@@ -370,8 +370,8 @@ def page_momentum(trajectories: pd.DataFrame) -> None:
             "country",
             "first_year",
             "last_year",
-            "first_mentions_per_filing",
-            "last_mentions_per_filing",
+            "first_mentions_per_100k",
+            "last_mentions_per_100k",
             "delta",
         ]
     ].copy()
@@ -381,8 +381,8 @@ def page_momentum(trajectories: pd.DataFrame) -> None:
         "Country",
         "First year",
         "Last year",
-        "First (mentions/filing)",
-        "Last (mentions/filing)",
+        "First (per 100k chars)",
+        "Last (per 100k chars)",
         "Change",
     ]
     st.dataframe(gainers, hide_index=True, width="stretch")
@@ -397,8 +397,8 @@ def page_momentum(trajectories: pd.DataFrame) -> None:
             "country",
             "first_year",
             "last_year",
-            "first_mentions_per_filing",
-            "last_mentions_per_filing",
+            "first_mentions_per_100k",
+            "last_mentions_per_100k",
             "delta",
         ]
     ].copy()

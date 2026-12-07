@@ -253,7 +253,7 @@ def _page_landscape(
     fig = plt.figure(figsize=(8.27, 11.69))
     _title(fig, "Landscape", "Sector averages and disclosure momentum")
 
-    ax1 = fig.add_axes((0.22, 0.56, 0.30, 0.28))
+    ax1 = fig.add_axes((0.22, 0.56, 0.27, 0.28))
     sector = (
         scores.groupby("sector", as_index=False)["ai_strategy_score"]
         .mean()
@@ -265,7 +265,7 @@ def _page_landscape(
     _style(ax1)
     ax1.tick_params(labelsize=7)
 
-    ax2 = fig.add_axes((0.56, 0.56, 0.38, 0.28))
+    ax2 = fig.add_axes((0.60, 0.56, 0.34, 0.28))
     country = (
         scores.groupby("country", as_index=False)["ai_strategy_score"]
         .mean()
@@ -283,7 +283,10 @@ def _page_landscape(
     if not trajectories.empty:
         movers = (
             pd.concat(
-                [trajectories.nlargest(10, "delta"), trajectories.nsmallest(5, "delta")]
+                [
+                    trajectories.nlargest(10, "delta"),
+                    trajectories[trajectories["delta"] < 0].nsmallest(5, "delta"),
+                ]
             )
             .drop_duplicates("ticker")
             .sort_values("delta")
@@ -292,12 +295,12 @@ def _page_landscape(
         ax3.barh(movers["ticker"], movers["delta"], color=colors, height=0.6)
         ax3.axvline(0, color=SLATE, linewidth=0.8)
         ax3.set_xlabel(
-            "Change in AI mentions per filing, first vs last year",
+            "Change in AI mentions per 100k characters, first vs last year",
             color=SLATE,
             fontsize=7,
         )
         ax3.set_title(
-            "Largest disclosure gains (and five declines)",
+            "Largest disclosure gains (and actual declines)",
             color=INK,
             fontsize=10,
             weight="bold",

@@ -192,74 +192,74 @@
   },
   "biggest_movers": [
     {
-      "ticker": "BABA",
-      "name": "Alibaba Group Holding Ltd.",
-      "first_year": 2022,
-      "last_year": 2026,
-      "delta": 290.0
-    },
-    {
       "ticker": "AMD",
       "name": "Advanced Micro Devices",
       "first_year": 2022,
       "last_year": 2026,
-      "delta": 179.0
-    },
-    {
-      "ticker": "META",
-      "name": "Meta Platforms",
-      "first_year": 2022,
-      "last_year": 2026,
-      "delta": 144.0
-    },
-    {
-      "ticker": "GDDY",
-      "name": "GoDaddy",
-      "first_year": 2022,
-      "last_year": 2026,
-      "delta": 143.0
-    },
-    {
-      "ticker": "QCOM",
-      "name": "Qualcomm",
-      "first_year": 2022,
-      "last_year": 2026,
-      "delta": 128.0
-    },
-    {
-      "ticker": "NOW",
-      "name": "ServiceNow",
-      "first_year": 2022,
-      "last_year": 2026,
-      "delta": 127.0
+      "delta": 47.91
     },
     {
       "ticker": "ADBE",
       "name": "Adobe Inc.",
       "first_year": 2022,
       "last_year": 2026,
-      "delta": 127.0
+      "delta": 40.42
     },
     {
-      "ticker": "SAP",
-      "name": "SAP SE",
+      "ticker": "NOW",
+      "name": "ServiceNow",
       "first_year": 2022,
       "last_year": 2026,
-      "delta": 127.0
+      "delta": 38.1
     },
     {
-      "ticker": "BIDU",
-      "name": "Baidu Inc.",
+      "ticker": "MSFT",
+      "name": "Microsoft",
       "first_year": 2022,
       "last_year": 2026,
-      "delta": 123.0
+      "delta": 37.55
+    },
+    {
+      "ticker": "QCOM",
+      "name": "Qualcomm",
+      "first_year": 2022,
+      "last_year": 2026,
+      "delta": 35.31
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "Alphabet Inc. (Class A)",
+      "first_year": 2022,
+      "last_year": 2026,
+      "delta": 34.52
+    },
+    {
+      "ticker": "WDAY",
+      "name": "Workday, Inc.",
+      "first_year": 2022,
+      "last_year": 2026,
+      "delta": 32.6
+    },
+    {
+      "ticker": "AAPL",
+      "name": "Apple Inc.",
+      "first_year": 2022,
+      "last_year": 2026,
+      "delta": 31.98
+    },
+    {
+      "ticker": "FFIV",
+      "name": "F5, Inc.",
+      "first_year": 2022,
+      "last_year": 2026,
+      "delta": 31.82
     },
     {
       "ticker": "CRM",
       "name": "Salesforce",
       "first_year": 2022,
       "last_year": 2026,
-      "delta": 121.0
+      "delta": 30.9
     }
   ],
   "min_weight_sensitivity": 0.99,

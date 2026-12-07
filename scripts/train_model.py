@@ -38,19 +38,22 @@ def main() -> None:
     print(f"Saved scorecard -> {reports_dir / 'company_scores.csv'}")
 
     # --- Disclosure trajectories -------------------------------------------
-    # Average mentions per filing within each company-year, then compare the
-    # first and last observed year. This controls for companies that filed more
-    # than once in a year and for unequal panel lengths across companies.
+    # Normalize mentions by document length, then compare the first and last
+    # observed year. Raw counts would treat a short wrapper filing as a
+    # strategic pullback: Alibaba's 2025 20-F is 355k characters against 1.2M
+    # in 2026, so raw mentions fall before rising again. Mentions per 100k
+    # characters removes that artifact.
     yearly = (
         signals.groupby(["ticker", "year"], as_index=False)
         .agg(
             mentions=("total_ai_mentions", "sum"),
+            chars=("text_length", "sum"),
             filings=("total_ai_mentions", "size"),
         )
-        .assign(mentions_per_filing=lambda d: d["mentions"] / d["filings"])
+        .assign(mentions_per_100k=lambda d: d["mentions"] / (d["chars"] / 100_000))
     )
     pivot = yearly.pivot(
-        index="ticker", columns="year", values="mentions_per_filing"
+        index="ticker", columns="year", values="mentions_per_100k"
     ).sort_index()
 
     records = []
@@ -67,8 +70,8 @@ def main() -> None:
                 "ticker": ticker,
                 "first_year": first_year,
                 "last_year": last_year,
-                "first_mentions_per_filing": first,
-                "last_mentions_per_filing": last,
+                "first_mentions_per_100k": first,
+                "last_mentions_per_100k": last,
                 "delta": last - first,
                 "pct_change": ((last - first) / first * 100) if first > 0 else None,
                 "n_years": len(series),

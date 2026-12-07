@@ -14,7 +14,7 @@ Each company's latest available report supplies four inputs. The index combines 
 | SAP | 67.84 | 144 | 5 | 53 | 4 |
 | Microsoft | 63.26 | 158 | 9 | 22 | 3 |
 
-The time series suggests a different reading list. Alibaba recorded the largest increase among the 168 companies with at least two filing years. Its count rose from 24 mentions in 2022 to 314 in 2026. The later filing connects its AI narrative to cloud investment and products including Qwen. An analyst evaluating delivery would still need product adoption, revenue and financial evidence. [Disclosure changes](../reports/company_trajectories.csv)
+The time series suggests a different reading list. AMD recorded the largest increase in AI mentions per 100,000 characters, from **5.2** in 2022 to **53.1** in 2026, ahead of Adobe and ServiceNow. Alibaba posted the largest gain among Chinese issuers: **2.3 to 25.7** per 100,000 characters, equivalent to 24 to 314 raw mentions. The later filing connects its AI narrative to cloud investment and products including Qwen. An analyst evaluating delivery would still need product adoption, revenue and financial evidence. [Disclosure changes](../reports/company_trajectories.csv)
 
 ## What changed after reading the filings
 
