@@ -81,3 +81,10 @@ SEC documents can be amended or removed. The committed manifest records the
 accession number, filing date, form, and text length for every document used, so
 a reviewer can detect drift. The commit hash plus the manifest identifies the
 exact corpus version behind a published scorecard.
+
+
+## Research workspace
+
+`scripts/build_research.py` joins the cached corpus to the filing-level signals and calls the shared scoring sensitivity definitions. It writes one portable bundle under `reports/` only after the build completes. `src/nexus/research.py` validates inputs, builds the comparison table and exports a source-linked brief. `src/nexus/dashboard/research.py` renders the peer workflow without network calls.
+
+The Docker image includes the small committed signal table so the same fingerprint check works in a fresh container.

@@ -124,3 +124,10 @@ python scripts/train_model.py --config configs/base.yaml
 
 Raw text is git-ignored to keep the repository small. Re-running the download
 recreates it from SEC; cached files are skipped.
+
+
+## Portable research evidence
+
+`reports/research_bundle.json` carries the filing-level signals, extracted word counts, disclosure density, section detection flags and source excerpts used by the peer research workspace. It covers the same 828 annual filings as the manifest. Each source text has a SHA-256 hash and each excerpt has zero-based character offsets with an exclusive end offset.
+
+Excerpts are limited to three short windows per filing. The original source link opens the SEC accession index. Rebuilding evidence requires the locally cached extracted text. A fresh clone can use the committed bundle immediately. The bundle is replaced atomically after a complete successful build, and a fingerprint check prevents stale inputs being combined in the dashboard.

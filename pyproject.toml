@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nexus"
-version = "0.1.0"
+version = "0.2.0"
 description = "Global AI Strategy & Competitive Intelligence Platform: comparing public companies on disclosed AI strategy depth from SEC annual filings."
 readme = "README.md"
 requires-python = ">=3.11"

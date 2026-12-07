@@ -1,7 +1,7 @@
 PYTHON ?= python
 export PYTHONPATH := src
 
-.PHONY: setup universe data features train validate report summarize all app test lint format clean
+.PHONY: setup universe data features train validate report summarize research all app test lint format clean
 
 setup:
 	$(PYTHON) -m pip install -e ".[dev]"
@@ -27,7 +27,10 @@ report:
 summarize:
 	$(PYTHON) scripts/summarize.py
 
-all: data features train validate report
+research:
+	$(PYTHON) scripts/build_research.py
+
+all: data features train validate report research
 
 app:
 	$(PYTHON) -m streamlit run src/nexus/dashboard/app.py

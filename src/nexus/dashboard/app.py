@@ -14,6 +14,7 @@ import plotly.express as px
 import streamlit as st
 
 from nexus.config import load_config
+from nexus.dashboard.research import page_research
 
 ROOT = Path(__file__).resolve().parents[3]
 REPORTS = ROOT / "reports"
@@ -466,6 +467,7 @@ def main() -> None:
         page = st.radio(
             "View",
             [
+                "Peer research",
                 "Overview",
                 "Company detail",
                 "Competitive landscape",
@@ -481,7 +483,9 @@ def main() -> None:
         )
         st.caption("Source: SEC EDGAR. Scores are relative, not absolute.")
 
-    if page == "Overview":
+    if page == "Peer research":
+        page_research(scores, ROOT)
+    elif page == "Overview":
         page_overview(scores)
     elif page == "Company detail":
         page_company(scores)

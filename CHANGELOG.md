@@ -4,6 +4,21 @@ All notable changes to Nexus are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-07
+
+### Added
+
+- Peer research workspace with up to five companies, sector and country filters, historical disclosure density and CSV/Markdown exports.
+- Portable filing evidence with exact excerpts, offsets, source links and SHA-256 hashes.
+- Document-length adjustment using AI mentions per 10,000 extracted word tokens.
+- Explicit MD&A detection, filing-year coverage, sector sizes and per-company rank bounds across the existing weight scenarios.
+- Bundle/input consistency checks and shared sensitivity definitions.
+
+### Corrected
+
+- Model-card description of word boundaries and overlapping phrase counts.
+- The baseline v0.1 score and executive brief continue to describe the same disclosure measurement.
+
 ## [0.1.0] - 2026-12-06
 
 ### Added

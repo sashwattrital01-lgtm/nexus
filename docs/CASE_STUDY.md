@@ -47,3 +47,10 @@ This was a single-reviewer check of selected passages. The scorecard and manifes
 Across five alternative weightings, the lowest Spearman rank correlation was **0.990** to three decimals. Correlation with total AI mentions was **0.984**, compared with **0.556** for investment-language matches. The ordering is stable under these weight changes and is strongly influenced by how much a company writes. [Validation tables](../reports/validation_summary.md)
 
 The ten sampled Chinese issuers averaged **34.60**, and the 154 US issuers averaged **27.43**. Sector mix, filing structure and sample selection differ. The other six countries have one issuer each. These figures support choosing individual peers for a closer read. They do not support national estimates of AI investment. [Summary data](../reports/summary.json)
+
+
+## From a ranking to a research workflow
+
+The v0.2 peer workspace makes the weighting check visible for individual companies. Across the baseline and five alternatives, Microsoft remains third, while AMD ranges from 11th to 37th. The overall Spearman correlation concealed that distinction. An analyst can now inspect the full scenario table before relying on a rank.
+
+The default Microsoft, Alphabet and Alibaba comparison adds document-length adjustment, historical filings and direct evidence inspection. A researcher can download the metrics and source links as a briefing for follow-up. This release has technical and browser verification. Its effect on analyst speed and decision quality remains unmeasured. The next evaluation should use timed peer-review tasks with independent analysts. [Research bundle](../reports/research_bundle.json)

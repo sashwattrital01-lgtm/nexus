@@ -1,6 +1,6 @@
 param(
     [Parameter(Position = 0)]
-    [ValidateSet("universe", "data", "features", "train", "validate", "report", "summarize", "all", "app", "test", "lint")]
+    [ValidateSet("universe", "data", "features", "train", "validate", "report", "summarize", "research", "all", "app", "test", "lint")]
     [string]$Command = "all"
 )
 
@@ -14,6 +14,7 @@ switch ($Command) {
     "validate" { python scripts/validate.py --config configs/base.yaml }
     "report"   { python scripts/make_report.py --config configs/base.yaml }
     "summarize" { python scripts/summarize.py }
+    "research" { python scripts/build_research.py }
     "all"      {
         python scripts/download_data.py --config configs/base.yaml
         python scripts/build_features.py --config configs/base.yaml
@@ -21,6 +22,7 @@ switch ($Command) {
         python scripts/validate.py --config configs/base.yaml
         python scripts/make_report.py --config configs/base.yaml
         python scripts/summarize.py
+        python scripts/build_research.py
     }
     "app"      { python -m streamlit run src/nexus/dashboard/app.py }
     "test"     { python -m pytest -q }

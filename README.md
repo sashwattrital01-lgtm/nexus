@@ -7,7 +7,7 @@
 **A filing-based comparison of AI disclosure at 170 public companies, with a scorecard and links to the underlying reports.**
 
 [![CI](https://github.com/sashwattrital01-lgtm/nexus/actions/workflows/ci.yml/badge.svg)](https://github.com/sashwattrital01-lgtm/nexus/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.1.0-0F766E.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.2.0-0F766E.svg)](CHANGELOG.md)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0F766E.svg)](https://www.python.org/)
 [![Data](https://img.shields.io/badge/data-SEC%20EDGAR-0F766E.svg)](docs/DATA_CARD.md)
 [![Streamlit](https://img.shields.io/badge/app-Streamlit-0F766E.svg)](src/nexus/dashboard/app.py)
@@ -35,10 +35,10 @@
 | Top company | **META** | Meta Platforms, score 71.41 |
 | Median score | **27.17** | Sample-relative |
 | Weight sensitivity | **0.990** | Minimum Spearman ρ across 5 alternative weightings |
-| Tests | **30** | Config, ingestion, NLP, scoring and release-artifact checks |
+| Tests | **34** | Config, ingestion, NLP, scoring and release-artifact checks |
 | Data cost | **$0** | Public SEC EDGAR; no API key |
 
-**Scope:** 170 scored companies · 828 annual filings · 5 filing years · 5 cockpit views · 5-page PDF. The score measures **what the company disclosed**. Capability and financial impact require separate evidence.
+**Scope:** 170 scored companies · 828 annual filings · 5 filing years · 6 cockpit views · 5-page PDF. The score measures **what the company disclosed**. Capability and financial impact require separate evidence.
 
 ---
 
@@ -66,10 +66,24 @@ Nexus answers those questions with a four-stage pipeline:
    counts for Business, Risk Factors, and MD&A.
 3. **Score** each company on four normalized signals and rank it globally and
    within its sector.
-4. **Explain** the result in a five-view cockpit, a five-page PDF, and a
+4. **Explain** the result in a six-view cockpit, a five-page PDF, and a
    validation report.
 
 ---
+
+## Research workspace
+
+Start with **Peer research** to select up to five competitors, filter by sector and country, and inspect their annual filings. The default comparison includes Microsoft, Alphabet and Alibaba.
+
+- Compare AI mentions per 10,000 extracted words alongside the baseline score.
+- Inspect the full filing history, reporting dates, MD&A detection and sector sample size.
+- Read short source excerpts with accession numbers, exact text offsets and document hashes.
+- Inspect company ranks under all six weight scenarios, including the baseline.
+- Download a comparison CSV and a research brief with source links and review questions.
+
+![Peer research workspace](docs/assets/research.png)
+
+The workspace runs from a committed research bundle. It checks the bundle against the current scorecard, signals, universe and configuration before displaying results. The length-adjusted metric provides another view of disclosure. Semantic accuracy still requires evaluation.
 
 ## What the data shows
 
@@ -171,7 +185,7 @@ python scripts/summarize.py
 python -m streamlit run src/nexus/dashboard/app.py
 ```
 
-To repeat extraction from source, set `SEC_USER_AGENT` to your organization and contact email. Run `python scripts/download_data.py --workers 8`, then `python scripts/build_features.py` before the scoring commands above. Use the committed universe to reproduce this release. EDGAR may add later filings.
+To repeat extraction from source, set `SEC_USER_AGENT` to your organization and contact email. Run `python scripts/download_data.py --workers 8`, then `python scripts/build_features.py` before the scoring commands above. Then run `python scripts/build_research.py` to refresh evidence and sensitivity data. Use the committed universe to reproduce this release. EDGAR may add later filings.
 
 ### Docker
 
@@ -202,7 +216,7 @@ nexus/
 │   ├── scoring/           composite index
 │   ├── reporting/         PDF builder
 │   └── dashboard/         Streamlit cockpit
-├── tests/                 30 tests
+├── tests/                 34 tests
 ├── Dockerfile
 ├── Makefile
 └── run.ps1
@@ -212,15 +226,23 @@ nexus/
 
 ## Cockpit views
 
-1. **Overview** — headline stats, top 10, full scorecard.
-2. **Company detail** — score, percentiles, signal breakdown, raw counts.
-3. **Competitive landscape** — mean score by sector and country, US vs China.
-4. **Disclosure momentum** — largest movers between first and last year.
-5. **Methodology** — formula, data sources, and explicit limits.
+1. **Peer research** — evidence, length-adjusted trends, rank sensitivity and exports.
+2. **Overview** — headline stats, top 10, full scorecard.
+3. **Company detail** — score, percentiles, signal breakdown, raw counts.
+4. **Competitive landscape** — mean score by sector and country, US vs China.
+5. **Disclosure momentum** — largest movers between first and last year.
+6. **Methodology** — formula, data sources, and explicit limits.
 
 ---
 
-## Roadmap
+## What would make the project stronger
+
+1. **Build a labelled evaluation set.** Sample 200 passages across forms, sectors and years. Have two reviewers label operating use, investment intent, governance and generic risk language. Hold out companies during evaluation and report per-class precision, recall and disagreements.
+2. **Measure analyst value.** Ask three analysts to complete the same peer-review task with their usual workflow and with Nexus. Measure elapsed time, citation correctness and missed evidence. Publish the protocol and observed results.
+3. **Add financial context.** Link entity-wide revenue, R&D and capital-expenditure facts by accession and reporting period. Check units and fiscal calendars before comparisons. SEC supplies company submissions and XBRL APIs. [SEC API documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
+4. **Expand only after those checks.** Add semantic passage classification and a hosted demo with corpus freshness monitoring. Evaluate new methods against the keyword baseline on the held-out companies.
+
+## Longer-term extensions
 
 - **Patents.** Integrate USPTO PatentsView counts to restore the fifth signal.
 - **Hiring.** Add a public ATS feed for a subset of companies and validate it

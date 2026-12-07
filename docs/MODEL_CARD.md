@@ -1,4 +1,4 @@
-# Model card — Nexus AI Strategy Score v0.1.0
+# Model card — Nexus AI Strategy Score v0.2.0
 
 ## Model overview
 
@@ -9,7 +9,7 @@ the sample.
 
 | Item | Value |
 | --- | --- |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Type | Min-max normalized weighted composite |
 | Output | 0–100 score per company, plus global and sector percentiles |
 | Input | Latest annual filing per company (10-K, 20-F, or 40-F) |
@@ -53,10 +53,7 @@ weights renormalize to sum to 1.0.
 `computer vision`, `natural language processing`, `reinforcement learning`,
 `ai strategy`, `ai ethics`, `ai governance`, `foundation model`.
 
-Matching is case-insensitive substring matching. Counts are not deduplicated
-across keywords, so a sentence containing both "artificial intelligence" and
-"machine learning" contributes two mentions. This is intentional: repeated
-concepts indicate emphasis.
+Matching is case-insensitive and uses word boundaries with simple plural endings. Overlapping keyword spans are merged, so “generative AI” contributes one mention. Distinct phrases such as “artificial intelligence” and “machine learning” count separately. The complete dictionary is in `configs/base.yaml`.
 
 ### Investment and governance patterns
 
@@ -64,6 +61,22 @@ concepts indicate emphasis.
   `ai* budget`, `ai* initiative`.
 - Governance: `ai* governance`, `ai* ethics`, `ai* committee`, `responsible ai`,
   `ai* oversight`.
+
+## Research diagnostics in v0.2
+
+The baseline formula is accompanied by a document-length diagnostic. For each filing, count word tokens with the regular expression `\b\w+\b`, including numeric tokens, and compute
+
+```
+AI mentions per 10,000 words = 10,000 × total AI mentions / extracted word tokens
+```
+
+This denominator uses the same extracted narrative text as the keyword pipeline. Removed HTML tables remain outside the denominator. Sector density percentiles use the latest filing for every scored company in that sector. Filters select companies for display while the comparison universe remains the full scorecard. Sector sizes and filing dates are displayed with the results.
+
+Rank bounds take the minimum and maximum rank across the baseline and five alternative weightings documented in the validation protocol. Ties use the minimum occupied rank. These six scenarios provide a sensitivity diagnostic with no statistical confidence level. A high global rank correlation can still accompany a material change for one company.
+
+The evidence bundle contains up to three exact excerpts around the first, middle and last keyword match locations. Overlapping excerpt windows are omitted. The excerpts are automatic samples and have no semantic label. Each filing includes its accession, SEC index link, SHA-256 of extracted text and character offsets. Missing section boundaries remain visible.
+
+The dashboard verifies the bundle fingerprint against the scorecard, manifest, NLP signal table, universe and configuration. To rebuild, run `python scripts/build_research.py` with the cached source filings available.
 
 ## Intended use
 

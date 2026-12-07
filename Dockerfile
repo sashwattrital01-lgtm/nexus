@@ -13,6 +13,7 @@ RUN pip install --no-cache-dir .
 COPY .streamlit ./.streamlit
 COPY configs ./configs
 COPY reports ./reports
+COPY data/processed/nlp_signals.parquet ./data/processed/nlp_signals.parquet
 
 EXPOSE 8501
 
