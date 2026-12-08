@@ -1,0 +1,78 @@
+{
+  "total_passages": 139,
+  "issuers": 48,
+  "development_passages": 89,
+  "development_issuers": 31,
+  "test_passages": 50,
+  "test_issuers": 17,
+  "test_issuers_with_evidence": 12,
+  "test_labels": {
+    "G": 1,
+    "I": 5,
+    "O": 12,
+    "R": 28,
+    "U": 4
+  },
+  "forms": {
+    "10-K": 110,
+    "20-F": 29
+  },
+  "filing_years": [
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+  ],
+  "results": {
+    "source_order": {
+      "first_hits": 5,
+      "first_hit_rate": 0.29411764705882354,
+      "first_hit_rate_when_evidence_exists": 0.4166666666666667,
+      "average_precision": 0.3753938076161446
+    },
+    "keyword_density": {
+      "first_hits": 6,
+      "first_hit_rate": 0.35294117647058826,
+      "first_hit_rate_when_evidence_exists": 0.5,
+      "average_precision": 0.36539682539682544
+    },
+    "text_model": {
+      "first_hits": 8,
+      "first_hit_rate": 0.47058823529411764,
+      "first_hit_rate_when_evidence_exists": 0.6666666666666666,
+      "average_precision": 0.5848644396030017
+    }
+  },
+  "model_minus_source_first_hit": 0.17647058823529413,
+  "model_minus_source_interval": [
+    -0.058823529411764705,
+    0.4117647058823529
+  ],
+  "misses_with_evidence": [
+    {
+      "ticker": "ASML",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/0001628280-26-011378-index.htm",
+      "label": "R",
+      "reason": "General forward-looking disclosure"
+    },
+    {
+      "ticker": "RL",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1037038/000103703824000014/0001037038-24-000014-index.htm",
+      "label": "R",
+      "reason": "General adaptation objective"
+    },
+    {
+      "ticker": "SAP",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1000184/000110465925017815/0001104659-25-017815-index.htm",
+      "label": "R",
+      "reason": "Data and AI legislation"
+    },
+    {
+      "ticker": "TCOM",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1269238/000119312523080422/0001193125-23-080422-index.htm",
+      "label": "U",
+      "reason": "Third-party executive biography"
+    }
+  ]
+}

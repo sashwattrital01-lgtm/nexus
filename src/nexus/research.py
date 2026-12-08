@@ -148,7 +148,15 @@ def peer_table(scores: pd.DataFrame, bundle: dict) -> pd.DataFrame:
     return peers.merge(bounds, on="ticker", validate="one_to_one")
 
 
-def research_brief(peers: pd.DataFrame, bundle: dict) -> str:
+def quote_excerpt(text: str) -> str:
+    """Render source text as a Markdown quote with literal punctuation."""
+    plain = re.sub(r"([\\`*_{}\[\]<>!~$])", r"\\\1", text)
+    return "\n".join(f"> {line}" for line in plain.splitlines())
+
+
+def research_brief(
+    peers: pd.DataFrame, bundle: dict, citations: tuple[dict, ...] = ()
+) -> str:
     """Export selected metrics, coverage and source links for analyst follow-up."""
     lines = [
         "# Nexus peer research brief",
@@ -175,14 +183,32 @@ def research_brief(peers: pd.DataFrame, bundle: dict) -> str:
                 f"Coverage includes {row.filing_years} filing years. MD&A {detection}.",
                 f"[Open the SEC filing]({row.source_url})",
                 "",
-                "### Questions for review",
-                "",
-                "- Which passages describe an operating product or investment?",
-                "- How much of the language concerns risks or regulation?",
-                "- What external evidence would confirm implementation?",
-                "",
             ]
         )
+        for citation in citations:
+            if citation["ticker"] == row.ticker:
+                lines.extend(
+                    [
+                        quote_excerpt(citation["text"]),
+                        "",
+                        (
+                            f"Form {citation['form']} filed {citation['filing_date']}. "
+                            f"Extracted-text characters {citation['start']}–{citation['end']}. "
+                            f"[SEC accession {citation['accession_number']}]({citation['source_url']})"
+                        ),
+                        "",
+                    ]
+                )
+    lines.extend(
+        [
+            "## Questions for review",
+            "",
+            "- Which passages describe an operating use, specific investment or governance action?",
+            "- How much of the language concerns risks or regulation?",
+            "- What external evidence would confirm implementation?",
+            "",
+        ]
+    )
     lines.extend(
         [
             "## Interpretation",

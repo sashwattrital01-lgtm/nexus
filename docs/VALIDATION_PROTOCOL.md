@@ -128,3 +128,29 @@ Every run writes:
 
 Results quoted in the README and case study must come from these files. No
 number is typed by hand.
+
+## Passage triage pilot
+
+The triage task is to put the most useful excerpt first in a filing preview. An eligible excerpt supports an attributable statement about an issuing company's AI operations, commitments or controls.
+
+| Label | Evidence required |
+| --- | --- |
+| O · Operational use | A named product, workflow or function where the issuer describes a concrete use or a specific launch. |
+| I · Investment or commitment | An AI-related transaction, defined resource allocation or specific stated commitment. |
+| G · Governance action | An identifiable oversight body, policy or control with an AI remit. |
+| R · Risk or general context | Risk factors, market or regulatory commentary, broad capabilities and unspecified intentions. |
+| U · Unclear or incidental | Fragments where attribution or the claim cannot be determined, including passing references in biographies. |
+
+Assign the most specific supported label using only the excerpt. A passage in a risk section can qualify if it also states a concrete action. A named capability list alone needs an attributable function to qualify. If several concrete actions appear, annotate the clearest one and record the reason. The first-pass labels were applied by one AI reviewer before scoring. The committed CSV stores hashes, source offsets and a rationale per excerpt. Independent labels and agreement are pending.
+
+The snapshot is the research bundle from commit `6a900fc`. The sampler selects one filing per issuer from filings with two or more preview excerpts, using a fixed SHA-256 ordering for each issuer and accession. It samples 38 10-K and 10 20-F issuers and reserves the first 13 and 4 respectively for test. The 40-F stratum had no qualifying excerpts. The sample spans five filing years and nine sectors. It reflects the available preview excerpts and uses quota sampling.
+
+The text model uses TF-IDF word unigrams and bigrams, class-balanced logistic regression and fixed settings. Fitting uses only development issuers. The two baselines rank by position in the filing and dictionary matches per 100 characters. All methods resolve ties by source position for the first-hit metric. Average precision pools test excerpts to measure their score order. The main outcome is the proportion of issuers whose first result supports an eligible claim. The report also gives the result among issuers with eligible evidence and a paired issuer bootstrap interval for the difference from source order. [Average precision definition](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html)
+
+```powershell
+$env:PYTHONPATH = "src"
+python scripts/evaluate_passages.py
+python scripts/evaluate_passages.py --sample unlabelled-passages.csv
+```
+
+The CLI writes `reports/passage_benchmark.md` and `reports/passage_benchmark.json`. Use `--bundle` with the frozen snapshot when replaying the labels after a corpus refresh. Before promoting automated ordering, repeat the study with two independent reviewers on a fresh set of unseen issuers and report agreement and performance by filing form. [Pilot results](../reports/passage_benchmark.md) · [Analyst trial](ANALYST_TRIAL.md)

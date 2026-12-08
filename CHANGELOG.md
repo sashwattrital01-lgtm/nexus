@@ -4,6 +4,12 @@ All notable changes to Nexus are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-08
+
+- Added a labelled passage pilot with an issuer holdout, keyword and source-order baselines, uncertainty estimates and source-linked error analysis.
+- Added saved excerpts across filings and citations in the exported peer brief.
+- Added a counterbalanced analyst trial with source packets and a citation-quality rubric.
+
 ## [0.2.0] - 2026-12-07
 
 ### Added

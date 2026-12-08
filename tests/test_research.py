@@ -108,3 +108,30 @@ def test_fingerprint_is_portable_and_detects_stale_inputs(tmp_path):
     assert input_fingerprint(tmp_path) == before
     signals.write_bytes(b"changed")
     assert input_fingerprint(tmp_path) != before
+
+
+def test_brief_includes_saved_excerpts_for_selected_issuers_only():
+    root = project_root()
+    bundle = load_research(root)
+    scores = pd.read_csv(
+        root / "reports/company_scores.csv",
+        dtype={"cik": str, "accession_number": str},
+    )
+    peers = peer_table(scores, bundle)
+    filing = next(
+        row for row in bundle["filings"] if row["ticker"] == "MSFT" and row["excerpts"]
+    )
+    excerpt = {
+        **filing,
+        **filing["excerpts"][0],
+        "text": "A source excerpt with [brackets].",
+    }
+    outside_comparison = {**excerpt, "ticker": "SAP", "text": "Outside the comparison."}
+    brief = research_brief(
+        peers[peers["ticker"] == "MSFT"], bundle, (excerpt, outside_comparison)
+    )
+    assert r"> A source excerpt with \[brackets\]." in brief
+    assert (
+        f"[SEC accession {filing['accession_number']}]({filing['source_url']})" in brief
+    )
+    assert "Outside the comparison." not in brief

@@ -54,3 +54,9 @@ The ten sampled Chinese issuers averaged **34.60**, and the 154 US issuers avera
 The v0.2 peer workspace makes the weighting check visible for individual companies. Across the baseline and five alternatives, Microsoft remains third, while AMD ranges from 11th to 37th. The overall Spearman correlation concealed that distinction. An analyst can now inspect the full scenario table before relying on a rank.
 
 The default Microsoft, Alphabet and Alibaba comparison adds document-length adjustment, historical filings and direct evidence inspection. A researcher can download the metrics and source links as a briefing for follow-up. This release has technical and browser verification. Its effect on analyst speed and decision quality remains unmeasured. The next evaluation should use timed peer-review tasks with independent analysts. [Research bundle](../reports/research_bundle.json)
+
+## Filing evidence you can take into a review
+
+An analyst can save an excerpt from one issuer, move to a different filing or issuer and save a second excerpt. The brief carries each quotation and its filing date, accession and extracted-text offsets. Those details make it possible to verify the citation and read the surrounding statement before relying on it.
+
+The passage pilot tested whether automatic ordering could surface concrete evidence sooner. The text model put an eligible excerpt first for eight of seventeen held-out issuers. Filing order did so for five, and keyword density for six. In one failure, the model ranked a general ASML outlook ahead of a disclosed equity investment. A trial with independent reviewers and more issuers is needed before using the model to prioritize excerpts. [Benchmark results](../reports/passage_benchmark.md) · [Analyst trial protocol](ANALYST_TRIAL.md)

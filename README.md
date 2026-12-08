@@ -7,7 +7,7 @@
 **A filing-based comparison of AI disclosure at 170 public companies, with a scorecard and links to the underlying reports.**
 
 [![CI](https://github.com/sashwattrital01-lgtm/nexus/actions/workflows/ci.yml/badge.svg)](https://github.com/sashwattrital01-lgtm/nexus/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.2.0-0F766E.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.3.0-0F766E.svg)](CHANGELOG.md)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0F766E.svg)](https://www.python.org/)
 [![Data](https://img.shields.io/badge/data-SEC%20EDGAR-0F766E.svg)](docs/DATA_CARD.md)
 [![Streamlit](https://img.shields.io/badge/app-Streamlit-0F766E.svg)](src/nexus/dashboard/app.py)
@@ -35,7 +35,7 @@
 | Top company | **META** | Meta Platforms, score 71.41 |
 | Median score | **27.17** | Sample-relative |
 | Weight sensitivity | **0.990** | Minimum Spearman ρ across 5 alternative weightings |
-| Tests | **34** | Config, ingestion, NLP, scoring and release-artifact checks |
+| Tests | **36** | Config, ingestion, NLP, scoring and release-artifact checks |
 | Data cost | **$0** | Public SEC EDGAR; no API key |
 
 **Scope:** 170 scored companies · 828 annual filings · 5 filing years · 6 cockpit views · 5-page PDF. The score measures **what the company disclosed**. Capability and financial impact require separate evidence.
@@ -84,6 +84,12 @@ Start with **Peer research** to select up to five competitors, filter by sector 
 ![Peer research workspace](docs/assets/research.png)
 
 The workspace runs from a committed research bundle. It checks the bundle against the current scorecard, signals, universe and configuration before displaying results. The length-adjusted metric provides another view of disclosure. Semantic accuracy still requires evaluation.
+
+## Evidence benchmark
+
+The first available excerpt supported an operational, investment or governance claim for **8 of 17 held-out issuers** using a text model, versus **5 of 17** in filing order and **6 of 17** using keyword density. The paired interval included zero improvement. The pilot used a single AI reviewer for 139 excerpts and evaluates triage within the existing preview. [Reproducible results](reports/passage_benchmark.md)
+
+In Peer research, save individual excerpts from multiple filings and export them in a Markdown brief with SEC links and character offsets. Use the analyst trial to measure whether the workflow saves time and preserves citation quality. [Analyst trial protocol](docs/ANALYST_TRIAL.md)
 
 ## What the data shows
 
@@ -178,6 +184,7 @@ python -m pip install -e ".[dev]"
 # Reproduce the scorecard and brief offline from committed filing-level signals
 python scripts/train_model.py --config configs/base.yaml
 python scripts/validate.py --config configs/base.yaml
+python scripts/evaluate_passages.py
 python scripts/make_report.py --config configs/base.yaml
 python scripts/summarize.py
 
@@ -216,7 +223,7 @@ nexus/
 │   ├── scoring/           composite index
 │   ├── reporting/         PDF builder
 │   └── dashboard/         Streamlit cockpit
-├── tests/                 34 tests
+├── tests/                 36 tests
 ├── Dockerfile
 ├── Makefile
 └── run.ps1
@@ -237,8 +244,8 @@ nexus/
 
 ## What would make the project stronger
 
-1. **Build a labelled evaluation set.** Sample 200 passages across forms, sectors and years. Have two reviewers label operating use, investment intent, governance and generic risk language. Hold out companies during evaluation and report per-class precision, recall and disagreements.
-2. **Measure analyst value.** Ask three analysts to complete the same peer-review task with their usual workflow and with Nexus. Measure elapsed time, citation correctness and missed evidence. Publish the protocol and observed results.
+1. **Independently validate passage labels.** Have two reviewers label a fresh issuer holdout using the pilot rubric. Report reviewer agreement and examine errors by filing form.
+2. **Run the analyst trial.** Recruit participants for the two source-linked briefing tasks. Compare paired time and citation quality and publish the anonymized findings.
 3. **Add financial context.** Link entity-wide revenue, R&D and capital-expenditure facts by accession and reporting period. Check units and fiscal calendars before comparisons. SEC supplies company submissions and XBRL APIs. [SEC API documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
 4. **Expand only after those checks.** Add semantic passage classification and a hosted demo with corpus freshness monitoring. Evaluate new methods against the keyword baseline on the held-out companies.
 

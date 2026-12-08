@@ -6,10 +6,10 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from nexus.research import load_research, peer_table, research_brief
+from nexus.research import load_research, peer_table, quote_excerpt, research_brief
 
 
-def evidence_panel(history: pd.DataFrame, ticker: str, key: str) -> None:
+def evidence_panel(history: pd.DataFrame, ticker: str, citations: dict) -> None:
     company = history[history["ticker"] == ticker].sort_values(
         "filing_date", ascending=False
     )
@@ -19,7 +19,9 @@ def evidence_panel(history: pd.DataFrame, ticker: str, key: str) -> None:
         .apply(lambda row: f"{row['filing_date']} · {row['form']}", axis=1)
         .to_dict()
     )
-    accession = st.selectbox("Annual filing", dates, format_func=labels.get, key=key)
+    accession = st.selectbox(
+        "Annual filing", dates, format_func=labels.get, key=f"filing-{ticker}"
+    )
     row = company[company["accession_number"] == accession].iloc[0]
     st.link_button("Read the original SEC filing", row["source_url"])
     c1, c2, c3 = st.columns(3)
@@ -38,8 +40,28 @@ def evidence_panel(history: pd.DataFrame, ticker: str, key: str) -> None:
         st.info("The dictionary found no AI mentions in this extracted filing.")
     for excerpt in row["excerpts"]:
         with st.container(border=True):
-            st.text(excerpt["text"])
+            st.markdown(quote_excerpt(excerpt["text"]))
             st.caption(f"Extracted-text characters {excerpt['start']}–{excerpt['end']}")
+            identifier = (accession, excerpt["start"])
+            cited = identifier in citations
+            if st.button(
+                "Remove from brief" if cited else "Save to brief",
+                key=f"cite-{accession}-{excerpt['start']}",
+            ):
+                if cited:
+                    citations.pop(identifier)
+                else:
+                    citations[identifier] = {
+                        column: row[column]
+                        for column in [
+                            "ticker",
+                            "form",
+                            "filing_date",
+                            "accession_number",
+                            "source_url",
+                        ]
+                    } | excerpt
+                st.rerun()
     with st.expander("Source provenance"):
         st.text(f"Accession {accession}\nText SHA-256 {row['source_sha256']}")
 
@@ -171,12 +193,32 @@ def page_research(scores: pd.DataFrame, root: Path) -> None:
         )
     st.subheader("Read the evidence")
     ticker = st.selectbox("Company to inspect", chosen)
-    evidence_panel(history, ticker, key=f"filing-{ticker}")
+    saved = st.session_state.setdefault(
+        f"nexus-citations-{bundle['input_fingerprint']}", {}
+    )
+    evidence_panel(history, ticker, saved)
     st.subheader("Take the comparison into a review")
+    citations = tuple(item for item in saved.values() if item["ticker"] in chosen)
+    if citations:
+        with st.expander(f"Saved excerpts ({len(citations)})"):
+            for citation in citations:
+                st.markdown(f"**{citation['ticker']} · {citation['filing_date']}**")
+                st.markdown(quote_excerpt(citation["text"]))
+                identifier = (citation["accession_number"], citation["start"])
+                if st.button(
+                    "Remove saved excerpt",
+                    key=f"remove-{identifier[0]}-{identifier[1]}",
+                ):
+                    saved.pop(identifier)
+                    st.rerun()
+    else:
+        st.caption(
+            "Save excerpts from the filings above to include them in your brief."
+        )
     a, b = st.columns(2)
     a.download_button(
         "Download research brief",
-        research_brief(selected, bundle),
+        research_brief(selected, bundle, citations),
         file_name="nexus-peer-brief.md",
         mime="text/markdown",
     )
