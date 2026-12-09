@@ -7,7 +7,7 @@
 **A filing-based comparison of AI disclosure at 170 public companies, linked to SEC financial facts and traceable to the underlying reports.**
 
 [![CI](https://github.com/sashwattrital01-lgtm/nexus/actions/workflows/ci.yml/badge.svg)](https://github.com/sashwattrital01-lgtm/nexus/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.5.0-0F766E.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.5.1-0F766E.svg)](CHANGELOG.md)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0F766E.svg)](https://www.python.org/)
 [![Data](https://img.shields.io/badge/data-SEC%20EDGAR-0F766E.svg)](docs/DATA_CARD.md)
 [![Streamlit](https://img.shields.io/badge/app-Streamlit-0F766E.svg)](src/nexus/dashboard/app.py)

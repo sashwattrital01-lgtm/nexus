@@ -4,6 +4,20 @@ All notable changes to Nexus are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.5.1] - 2026-12-09
+
+### Fixed
+
+- Landscape crashed below the fold because the US–China strip plot passed
+  seaborn's `points` argument to Plotly Express. The chart now renders.
+- Momentum's mover tables clipped columns inside the two-column layout. They
+  now use five compact columns and a combined filing-year range.
+- The right-hand momentum table was labelled "Largest decreases" even though
+  99% of companies rose; it is now "Laggards" with the live count of declining
+  companies.
+- The Methodology coverage table mixed integers with a comma-formatted string,
+  triggering an Arrow serialization warning. All values are cast to strings.
+
 ## [0.5.0] - 2026-12-09
 
 ### Added

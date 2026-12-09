@@ -933,7 +933,6 @@ def page_landscape(scores: pd.DataFrame) -> None:
             hover_name="name",
             hover_data={"ticker": True, "sector": True},
             labels={"country": "", "ai_strategy_score": "AI Strategy Score"},
-            points="all",
         )
         fig.update_traces(marker={"size": 9, "opacity": 0.7})
         style_fig(fig, height=330)
@@ -990,6 +989,7 @@ def page_momentum(scores: pd.DataFrame, trajectories: pd.DataFrame) -> None:
     movers = pd.concat([gainers, losers]).drop_duplicates(subset=["ticker"])
     movers = movers.sort_values("delta")
     rising = float((frame["delta"] > 0).mean() * 100)
+    declined = int((frame["delta"] < 0).sum())
 
     col1, col2, col3, col4 = st.columns(4)
     leader = frame.loc[frame["delta"].idxmax()]
@@ -1073,34 +1073,58 @@ def page_momentum(scores: pd.DataFrame, trajectories: pd.DataFrame) -> None:
     )
 
     left, right = st.columns(2)
-    columns = [
-        "ticker",
-        "name",
-        "first_year",
-        "last_year",
-        "first_mentions_per_100k",
-        "last_mentions_per_100k",
-        "delta",
-    ]
-    labels = [
-        "Ticker",
-        "Company",
-        "First year",
-        "Last year",
-        "First / 100k",
-        "Last / 100k",
-        "Change",
-    ]
+
+    def _mover_table(rows: pd.DataFrame) -> pd.DataFrame:
+        table = rows[
+            [
+                "ticker",
+                "name",
+                "first_year",
+                "last_year",
+                "delta",
+                "last_mentions_per_100k",
+            ]
+        ].copy()
+        table["Years"] = (
+            table["first_year"].astype(str) + "–" + table["last_year"].astype(str)
+        )
+        table = table[["ticker", "name", "Years", "delta", "last_mentions_per_100k"]]
+        table.columns = ["Ticker", "Company", "Years", "Change", "Last / 100k"]
+        return table.round(1)
+
     with left:
         section("Largest increases")
-        up = gainers.nlargest(8, "delta")[columns].copy()
-        up.columns = labels
-        st.dataframe(up.round(1), hide_index=True, width="stretch", height=300)
+        st.dataframe(
+            _mover_table(gainers.nlargest(8, "delta")),
+            hide_index=True,
+            width="stretch",
+            height=345,
+            column_config={
+                "Ticker": st.column_config.TextColumn(width=55),
+                "Company": st.column_config.TextColumn(width=175),
+                "Years": st.column_config.TextColumn(width=80),
+                "Change": st.column_config.NumberColumn(format="%+.1f", width=70),
+                "Last / 100k": st.column_config.NumberColumn(format="%.1f", width=80),
+            },
+        )
     with right:
-        section("Largest decreases")
-        down = losers.nsmallest(8, "delta")[columns].copy()
-        down.columns = labels
-        st.dataframe(down.round(1), hide_index=True, width="stretch", height=300)
+        section(
+            "Laggards",
+            f"Smallest changes; {declined} of {len(frame)} companies declined.",
+        )
+        st.dataframe(
+            _mover_table(losers.nsmallest(8, "delta")),
+            hide_index=True,
+            width="stretch",
+            height=345,
+            column_config={
+                "Ticker": st.column_config.TextColumn(width=55),
+                "Company": st.column_config.TextColumn(width=175),
+                "Years": st.column_config.TextColumn(width=80),
+                "Change": st.column_config.NumberColumn(format="%+.1f", width=70),
+                "Last / 100k": st.column_config.NumberColumn(format="%.1f", width=80),
+            },
+        )
 
     _download(
         frame.sort_values("delta", ascending=False),
@@ -1661,6 +1685,7 @@ length so that a 400-page 10-K does not automatically outrank a shorter 20-F.
             ],
             columns=["Measure", "Value"],
         )
+        coverage["Value"] = coverage["Value"].astype(str)
         st.dataframe(coverage, hide_index=True, width="stretch")
         st.caption(
             "Vylor has no 10-K, 20-F or 40-F in its SEC index and is reported as "

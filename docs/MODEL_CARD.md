@@ -1,4 +1,4 @@
-# Model card — Nexus AI Strategy Score v0.5.0
+# Model card — Nexus AI Strategy Score v0.5.1
 
 ## Model overview
 
@@ -9,7 +9,7 @@ the sample.
 
 | Item | Value |
 | --- | --- |
-| Version | 0.5.0 |
+| Version | 0.5.1 |
 | Type | Min-max normalized weighted composite |
 | Output | 0–100 score per company, plus global and sector percentiles |
 | Input | Latest annual filing per company (10-K, 20-F, or 40-F) |
