@@ -1,4 +1,4 @@
-# Model card — Nexus AI Strategy Score v0.4.0
+# Model card — Nexus AI Strategy Score v0.5.0
 
 ## Model overview
 
@@ -9,7 +9,7 @@ the sample.
 
 | Item | Value |
 | --- | --- |
-| Version | 0.4.0 |
+| Version | 0.5.0 |
 | Type | Min-max normalized weighted composite |
 | Output | 0–100 score per company, plus global and sector percentiles |
 | Input | Latest annual filing per company (10-K, 20-F, or 40-F) |
@@ -175,3 +175,5 @@ as capacity proxies and excludes companies without facts rather than imputing.
 - Revisit the keyword list annually; language drifts ("GenAI" → "agentic AI").
 - Add patent data only with a documented source and a validation check.
 - Keep the data card, model card, and validation summary in sync with code.
+- v0.5 changed the cockpit and documentation only. The score formula, weights
+  and normalization are unchanged from v0.4.0.

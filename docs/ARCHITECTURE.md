@@ -50,7 +50,10 @@ SEC EDGAR
 | `src/nexus/scoring/composite.py` | Normalization, weight handling, percentiles, scorecard |
 | `src/nexus/scoring/capital.py` | Sector-relative capital rank, quadrants, gap, summary |
 | `src/nexus/reporting/pdf.py` | Six-page matplotlib brief |
-| `src/nexus/dashboard/app.py` | Seven-view Streamlit cockpit |
+| `src/nexus/dashboard/app.py` | Nine-page Streamlit cockpit and `st.navigation` wiring |
+| `src/nexus/dashboard/ui.py` | Shared CSS, palette, headers, hero and chart styling |
+| `src/nexus/dashboard/insights.py` | Pure analytics: contributions, scenarios, filtering, peer frames, briefs |
+| `src/nexus/dashboard/research.py` | Peer research workspace and evidence exports |
 | `scripts/build_universe.py` | Rebuild `configs/universe.csv` from public sources |
 | `scripts/download_data.py` | CLI for stage 1 (supports `--workers`) |
 | `scripts/build_features.py` | CLI for stage 2 |
@@ -105,6 +108,29 @@ accession number, filing date, form, and text length for every document used, so
 a reviewer can detect drift. The XBRL panel records the filed date and form for
 every annual fact used. The commit hash plus those tables identifies the exact
 corpus and financial vintage behind a published scorecard.
+
+## Cockpit
+
+The Streamlit app is a read-only consumer of committed artifacts. It loads the
+scorecard, trajectories, signals, capital view, summary and research bundle
+once, then wires nine pages through `st.navigation`:
+
+| Group | Page | URL | Question |
+| --- | --- | --- | --- |
+| Decide | Overview | `/` | Headline coverage, leaders, distribution and capital linkage |
+| Decide | Leaderboard | `/leaderboard` | Full scorecard with filters, ranks and CSV export |
+| Decide | Company 360 | `/company?ticker=` | Trend, score decomposition, peers and evidence |
+| Analyze | Landscape | `/landscape` | Sector-by-country heatmap and sample thinness |
+| Analyze | Momentum | `/momentum` | Largest changes in length-adjusted disclosure |
+| Analyze | Capital vs. rhetoric | `/capital` | XBRL capital proxies against the AI score |
+| Evidence & method | Peer research | `/research` | Multi-company evidence workspace and brief |
+| Evidence & method | Scenario lab | `/scenario` | Rank movement under alternative weights |
+| Evidence & method | Methodology | `/methodology` | Formula, validation and limits |
+
+`insights.py` holds the calculations without Streamlit imports, so the
+dashboard tests can exercise them directly. `ui.py` holds the CSS and Plotly
+styling shared by every page. Company briefs and CSV downloads are rendered from
+the same frames that drive the screen; no second query path exists.
 
 ## Research workspace
 

@@ -4,6 +4,40 @@ All notable changes to Nexus are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2026-12-09
+
+### Added
+
+- A nine-page research cockpit built on native `st.navigation`, grouped into
+  **Decide**, **Analyze** and **Evidence & method**, with deep-linkable URLs.
+- **Leaderboard** with search, country and sector filters, an eligibility
+  toggle, global rank, sector-relative capital rank, SEC links and CSV export.
+- **Company 360** with a filing-by-filing disclosure trend, a
+  score-decomposition waterfall, sector-peer comparison, source excerpts, an
+  SEC link and a downloadable Markdown brief. Supports `?ticker=` deep links.
+- **Scenario lab** with four relative weight sliders, normalized weights, rank
+  correlation, biggest risers and fallers, and a rank-change scatter.
+- A **Landscape** heatmap and a rebuilt **Momentum** view, including a
+  momentum-versus-level scatter and fastest-mover table.
+- Capital view gap labels and a richer quadrant explorer.
+- `dashboard/insights.py` for pure cockpit analytics and `dashboard/ui.py` for
+  the shared visual system, plus 11 dashboard tests (`57` tests total).
+- CSV downloads for the leaderboard and scenario results, and Markdown company
+  briefs with source citations.
+
+### Changed
+
+- Version bumped to `0.5.0` in the package, project metadata and citation file.
+- README, architecture notes and screenshots describe the nine-page cockpit.
+- `.streamlit/config.toml` disables Streamlit usage statistics.
+
+### Fixed
+
+- Plotly legends use the top-level `showlegend` property instead of an invalid
+  nested key.
+- Removed the duplicate sidebar brand and truncated metric labels.
+- The leaderboard table fits the content column at desktop widths.
+
 ## [0.4.0] - 2026-12-08
 
 ### Added

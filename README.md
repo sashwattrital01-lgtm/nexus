@@ -7,7 +7,7 @@
 **A filing-based comparison of AI disclosure at 170 public companies, linked to SEC financial facts and traceable to the underlying reports.**
 
 [![CI](https://github.com/sashwattrital01-lgtm/nexus/actions/workflows/ci.yml/badge.svg)](https://github.com/sashwattrital01-lgtm/nexus/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.4.0-0F766E.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.5.0-0F766E.svg)](CHANGELOG.md)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0F766E.svg)](https://www.python.org/)
 [![Data](https://img.shields.io/badge/data-SEC%20EDGAR-0F766E.svg)](docs/DATA_CARD.md)
 [![Streamlit](https://img.shields.io/badge/app-Streamlit-0F766E.svg)](src/nexus/dashboard/app.py)
@@ -19,9 +19,9 @@
 
 > Which competitors deserve a closer read before a strategy review? Nexus ranks their latest annual filings by AI language, adds SEC financial facts, and lets an analyst inspect the filing behind each score.
 
-![Nexus cockpit](docs/assets/dashboard.png)
+![Nexus cockpit](docs/assets/v05-overview.png)
 
-*The Streamlit cockpit, rendered from committed pipeline artifacts. Every number is reproducible.*
+*The v0.5 cockpit, rendered from committed pipeline artifacts. Every number is reproducible.*
 
 ## At a glance
 
@@ -37,10 +37,11 @@
 | Weight sensitivity | **0.990** | Minimum Spearman ρ across 5 alternative weightings |
 | Capital linkage | **149 of 160** | Eligible companies with usable SEC XBRL revenue and R&D or capex facts |
 | Score vs. capital | **−0.01** | Spearman ρ between AI score and sector-relative capital rank |
-| Tests | **46** | Config, ingestion, XBRL, NLP, capital, scoring and release-artifact checks |
+| Cockpit | **9 pages** | Decide, analyze and evidence workspaces with CSV and Markdown exports |
+| Tests | **57** | Config, ingestion, XBRL, NLP, capital, scoring, dashboard and release-artifact checks |
 | Data cost | **$0** | Public SEC EDGAR; no API key |
 
-**Scope:** 170 scored companies · 828 annual filings · 5 filing years · 7 cockpit views · 6-page PDF. The score measures **what the company disclosed**; the capital view adds **what it spent on total R&D and capex**. Neither is an AI-specific budget. Capability and financial impact still require separate evidence.
+**Scope:** 170 scored companies · 828 annual filings · 5 filing years · 9-page cockpit · 6-page PDF. The score measures **what the company disclosed**; the capital view adds **what it spent on total R&D and capex**. Neither is an AI-specific budget. Capability and financial impact still require separate evidence.
 
 ---
 
@@ -60,7 +61,7 @@ The useful questions are:
 - **Can a claim be checked?** Every score should trace to a public accession
   number.
 
-Nexus answers those questions with a four-stage pipeline:
+Nexus answers those questions with a five-stage pipeline:
 
 1. **Ingest** annual filings from SEC EDGAR (10-K for US issuers, 20-F for
    foreign private issuers, 40-F for Canadian MJDS issuers).
@@ -70,8 +71,43 @@ Nexus answers those questions with a four-stage pipeline:
    within its sector.
 4. **Link capital** — join SEC XBRL revenue, R&D and capex facts to each score
    and place companies in a disclosure-versus-capital quadrant.
-5. **Explain** the result in a seven-view cockpit, a six-page PDF, and a
+5. **Explain** the result in a nine-page cockpit, a six-page PDF, and a
    validation report.
+
+---
+
+## A flagship cockpit
+
+v0.5 rebuilds the dashboard as a nine-page research cockpit with a shared
+visual system. Pages are grouped by the question they answer:
+
+- **Decide** — Overview, Leaderboard, Company 360.
+- **Analyze** — Landscape, Momentum, Capital vs. rhetoric.
+- **Evidence & method** — Peer research, Scenario lab, Methodology.
+
+**Leaderboard** searches and filters all 170 companies, keeps the SEC filing
+link in every row, and exports the filtered scorecard to CSV. **Company 360**
+is the deep dive: a filing-by-filing disclosure trend, a score-decomposition
+waterfall, sector peers, source excerpts, an SEC link and a downloadable
+Markdown brief. It accepts a `?ticker=` URL, so a memo can point straight at
+the evidence.
+
+![Leaderboard](docs/assets/v05-leaderboard.png)
+
+*The global leaderboard: search, country and sector filters, capital rank and the SEC link behind every score.*
+
+![Company 360](docs/assets/v05-company-360.png)
+
+*Company 360: disclosure trend, score decomposition, peer context and source excerpts for one issuer.*
+
+The **Scenario lab** reweights the four active signals with four sliders, then
+reports the resulting rank correlation, the biggest risers and fallers, and a
+rank-change scatter. It is an analytical sandbox; the published scorecard does
+not change.
+
+![Scenario lab](docs/assets/v05-scenario.png)
+
+*The scenario lab: relative signal weights, normalized shares and rank movement across the sample.*
 
 ---
 
@@ -85,7 +121,7 @@ Start with **Peer research** to select up to five competitors, filter by sector 
 - Inspect company ranks under all six weight scenarios, including the baseline.
 - Download a comparison CSV and a research brief with source links and review questions.
 
-![Peer research workspace](docs/assets/research.png)
+![Peer research workspace](docs/assets/v05-research.png)
 
 The workspace runs from a committed research bundle. It checks the bundle against the current scorecard, signals, universe and configuration before displaying results. The length-adjusted metric provides another view of disclosure. Semantic accuracy still requires evaluation.
 
@@ -118,7 +154,7 @@ The quadrants illustrate the point. **Funded leaders** such as Meta, SAP and Mic
 
 **The caveat is the method.** No issuer tags AI-specific R&D or AI capex. These are **total company** figures, used as capacity proxies. Ratios are computed inside one reporting currency and never converted. Companies with no usable XBRL fact are excluded, not scored zero. Within-sector correlations are stronger in Communication Services (0.41) and Industrials (0.34) and slightly negative in Financials (−0.14). [Capital table](reports/capital_view.csv) · [Validation](reports/validation_summary.md) · [Data card](docs/DATA_CARD.md)
 
-![Capital vs. rhetoric cockpit view](docs/assets/capital.png)
+![Capital vs. rhetoric cockpit view](docs/assets/v05-capital.png)
 
 *The capital view: 149 linked companies, the near-zero rank correlation, four quadrants, and the company-level ratios behind them.*
 
@@ -254,8 +290,8 @@ nexus/
 │   ├── nlp/               section + keyword extraction
 │   ├── scoring/           composite index + capital view
 │   ├── reporting/         PDF builder
-│   └── dashboard/         Streamlit cockpit
-├── tests/                 46 tests
+│   └── dashboard/         Streamlit cockpit, shared UI and analytics
+├── tests/                 57 tests
 ├── Dockerfile
 ├── Makefile
 └── run.ps1
@@ -265,13 +301,20 @@ nexus/
 
 ## Cockpit views
 
-1. **Peer research** — evidence, length-adjusted trends, rank sensitivity and exports.
-2. **Overview** — headline stats, top 10, full scorecard.
-3. **Company detail** — score, percentiles, signal breakdown, raw counts.
-4. **Competitive landscape** — mean score by sector and country, US vs China.
-5. **Disclosure momentum** — largest movers between first and last year.
-6. **Capital vs. rhetoric** — SEC XBRL R&D and capex against the AI score, with quadrant filters and a company table.
-7. **Methodology** — formula, data sources, and explicit limits.
+The app uses native `st.navigation` with deep-linkable URLs and a shared visual
+system. Every view is built from committed pipeline artifacts.
+
+| Group | Page | What it answers |
+|---|---|---|
+| Decide | **Overview** | Headline coverage, leaders, distribution and the capital linkage. |
+| Decide | **Leaderboard** | The full 170-company scorecard, with filters, ranks and CSV export. |
+| Decide | **Company 360** | Why one company scores where it does: trend, waterfall, peers and evidence. |
+| Analyze | **Landscape** | Sector and country heatmap, averages and sample-thinness checks. |
+| Analyze | **Momentum** | Largest increases and decreases in length-adjusted AI disclosure. |
+| Analyze | **Capital vs. rhetoric** | SEC XBRL R&D and capex against the score, with quadrants and gap labels. |
+| Evidence & method | **Peer research** | Up to five competitors, filing history, excerpts and a downloadable brief. |
+| Evidence & method | **Scenario lab** | Reweight the four signals and inspect rank movement. |
+| Evidence & method | **Methodology** | Formula, weights, data sources, validation and explicit limits. |
 
 ---
 
@@ -304,7 +347,7 @@ nexus/
 - [Validation protocol](docs/VALIDATION_PROTOCOL.md) — tests and pass criteria.
 - [Business case](docs/BUSINESS_CASE.md) — users, value, pricing hypotheses.
 - [Architecture](docs/ARCHITECTURE.md) — stages, modules, extension points.
-- [ADRs](docs/adr/) — three decisions and their trade-offs.
+- [ADRs](docs/adr/) — four decisions and their trade-offs.
 
 ---
 

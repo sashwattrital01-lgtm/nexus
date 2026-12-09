@@ -6,6 +6,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from nexus.dashboard.ui import page_header
 from nexus.research import load_research, peer_table, quote_excerpt, research_brief
 
 
@@ -67,9 +68,11 @@ def evidence_panel(history: pd.DataFrame, ticker: str, citations: dict) -> None:
 
 
 def page_research(scores: pd.DataFrame, root: Path) -> None:
-    st.title("Build a defensible peer comparison")
-    st.caption(
-        "Compare disclosed AI strategy, inspect the underlying language and prepare questions for diligence."
+    page_header(
+        "Evidence workspace",
+        "Build a defensible peer comparison",
+        "Compare disclosed AI strategy, inspect the underlying language and "
+        "prepare questions for diligence.",
     )
     try:
         bundle = load_research(root)
