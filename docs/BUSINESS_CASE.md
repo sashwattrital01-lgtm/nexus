@@ -22,6 +22,8 @@ imperfect, but they are comparable, timestamped, and free.
 
 Nexus converts annual filings into a **company-level AI strategy scorecard** and
 a view of **disclosure change between the first and last observed filing years**.
+It also joins SEC XBRL facts to show whether disclosure tracks **R&D and capex
+capacity**, without pretending those figures are AI-specific budgets.
 
 ### Primary users
 
@@ -61,7 +63,9 @@ that tells an analyst where to read first.
 2. Filter the scorecard to a sector or country.
 3. Inspect the top movers on the momentum view.
 4. Open the underlying filing at the cited accession number.
-5. Combine with interviews, product research, and financial data.
+5. Compare disclosure with the capital view to see whether the company has the
+   R&D and capex base to fund a program.
+6. Combine with interviews, product research, and financial data.
 
 A typical engagement would use Nexus for the first two hours of a two-week
 project — not the final answer.

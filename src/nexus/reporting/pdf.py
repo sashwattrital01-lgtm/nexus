@@ -1,4 +1,4 @@
-"""Build a five-page executive PDF brief from the Nexus scorecard."""
+"""Build a six-page executive PDF brief from the Nexus scorecard."""
 
 from __future__ import annotations
 
@@ -14,6 +14,12 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.patches import Rectangle
+
+from nexus.scoring.capital import (
+    QUADRANT_ORDER,
+    build_capital_view,
+    capital_summary,
+)
 
 TEAL = "#0F766E"
 INK = "#0F172A"
@@ -47,7 +53,7 @@ def _title(fig: plt.Figure, kicker: str, title: str) -> None:
 
 def _footer(fig: plt.Figure, page: int, note: str = "") -> None:
     fig.text(0.06, 0.035, note, color=SLATE, fontsize=7)
-    fig.text(0.94, 0.035, f"{page} / 5", color=SLATE, fontsize=7, ha="right")
+    fig.text(0.94, 0.035, f"{page} / 6", color=SLATE, fontsize=7, ha="right")
 
 
 def _page_cover(
@@ -141,7 +147,7 @@ def _page_cover(
         color=SLATE,
         fontsize=7.5,
     )
-    _footer(fig, 1, "Nexus v0.1.0")
+    _footer(fig, 1, "Nexus v0.4.0")
     pdf.savefig(fig)
     plt.close(fig)
 
@@ -316,6 +322,180 @@ def _page_landscape(
     plt.close(fig)
 
 
+QUADRANT_COLORS = {
+    "Funded leaders": TEAL,
+    "Disclosure-led": AMBER,
+    "Capital-led, quiet": "#0284C7",
+    "Lagging": SLATE,
+}
+
+
+def _page_capital(
+    pdf: PdfPages, scores: pd.DataFrame, financials: pd.DataFrame
+) -> None:
+    fig = plt.figure(figsize=(8.27, 11.69))
+    _title(
+        fig, "Capital vs. rhetoric", "Does AI disclosure track what companies spend?"
+    )
+
+    view = build_capital_view(scores, financials)
+    summary = capital_summary(view)
+    plotted = view[view["has_capital_data"]]
+
+    ax = fig.add_axes((0.10, 0.49, 0.50, 0.31))
+    for label in QUADRANT_ORDER:
+        group = plotted[plotted["quadrant"] == label]
+        ax.scatter(
+            group["ai_strategy_score"],
+            group["capital_rank"],
+            s=16,
+            alpha=0.8,
+            color=QUADRANT_COLORS[label],
+            label=f"{label} ({len(group)})",
+            edgecolors="none",
+        )
+
+    ax.axvline(summary["score_cut"], color=GRID, linewidth=1.0, linestyle="--")
+    ax.axhline(0.5, color=GRID, linewidth=1.0, linestyle="--")
+    ax.set_xlabel(
+        "AI Strategy Score (dots colored by quadrant)", color=SLATE, fontsize=7.5
+    )
+    ax.set_ylabel("Capital rank (sector-relative)", color=SLATE, fontsize=7.5)
+    ax.set_ylim(-0.02, 1.02)
+    ax.tick_params(labelsize=7)
+    _style(ax)
+
+    label_offsets = {
+        "META": (4, 4),
+        "GDDY": (4, -8),
+        "SRE": (4, 4),
+        "AMZN": (4, -9),
+        "BABA": (-28, 8),
+    }
+    for ticker, offset in label_offsets.items():
+        match = plotted[plotted["ticker"] == ticker]
+        if match.empty:
+            continue
+        row = match.iloc[0]
+        ax.annotate(
+            ticker,
+            (row["ai_strategy_score"], row["capital_rank"]),
+            xytext=offset,
+            textcoords="offset points",
+            fontsize=6.5,
+            color=INK,
+        )
+
+    ax2 = fig.add_axes((0.66, 0.49, 0.29, 0.31))
+    labels = QUADRANT_ORDER
+    positions = list(range(len(labels)))
+    rnd = [
+        (summary["quadrants"][label].get("median_rnd_intensity") or 0) * 100
+        for label in labels
+    ]
+    capex = [
+        (summary["quadrants"][label].get("median_capex_intensity") or 0) * 100
+        for label in labels
+    ]
+    ax2.barh(
+        [p + 0.18 for p in positions],
+        rnd,
+        height=0.36,
+        color=TEAL,
+        label="R&D / revenue",
+    )
+    ax2.barh(
+        [p - 0.18 for p in positions],
+        capex,
+        height=0.36,
+        color="#5EEAD4",
+        label="Capex / revenue",
+    )
+    for position, value in zip(positions, rnd):
+        ax2.text(
+            value + 0.4, position + 0.18, f"{value:.0f}%", va="center", fontsize=5.5
+        )
+    for position, value in zip(positions, capex):
+        ax2.text(
+            value + 0.4, position - 0.18, f"{value:.0f}%", va="center", fontsize=5.5
+        )
+    ax2.set_yticks(positions)
+    ax2.set_yticklabels(
+        ["Funded leaders", "Disclosure-led", "Capital-led, quiet", "Lagging"],
+        fontsize=5.6,
+    )
+    ax2.invert_yaxis()
+    ax2.set_xlim(0, max(rnd + capex) * 1.25)
+    ax2.set_xlabel("Median intensity (%)", color=SLATE, fontsize=6.5)
+    ax2.set_title(
+        "Median capital by quadrant", color=INK, fontsize=8.5, weight="bold", loc="left"
+    )
+    ax2.legend(fontsize=5.2, frameon=False, loc="lower right")
+    ax2.tick_params(labelsize=6)
+    _style(ax2)
+
+    fig.text(
+        0.06,
+        0.40,
+        "What the join shows",
+        color=INK,
+        fontsize=11,
+        weight="bold",
+    )
+    fig.text(
+        0.06,
+        0.385,
+        (
+            f"{summary['companies_with_capital']} of {summary['companies_eligible']} "
+            "eligible companies link cleanly to SEC XBRL facts. Across them, the\n"
+            "AI score and capital rank are essentially uncorrelated "
+            f"(Spearman rho = {summary['spearman_score_vs_capital']:.2f}, "
+            f"p = {summary['spearman_p_value']:.2f}). Disclosure and\n"
+            "spending are different axes. Within sectors the link is stronger in\n"
+            "Communication Services (0.41) and Industrials (0.34), and slightly\n"
+            "negative in Financials (-0.14)."
+        ),
+        color=SLATE,
+        fontsize=8.5,
+        linespacing=1.55,
+        va="top",
+    )
+
+    y = 0.27
+    for label in QUADRANT_ORDER:
+        examples = ", ".join(summary["quadrants"][label].get("examples", [])[:5])
+        fig.text(
+            0.06, y, label, color=QUADRANT_COLORS[label], fontsize=8, weight="bold"
+        )
+        fig.text(0.24, y, examples, color=SLATE, fontsize=8)
+        y -= 0.022
+
+    fig.text(
+        0.06,
+        0.175,
+        "Reading the outliers",
+        color=INK,
+        fontsize=9,
+        weight="bold",
+    )
+    fig.text(
+        0.06,
+        0.150,
+        "GoDaddy sits in the top decile on AI disclosure but the bottom decile on capital\n"
+        "rank. Sempra is the mirror image: top percentile on capital, bottom fifth on\n"
+        "disclosure. A high score is not a spend detector, and a low score is not proof\n"
+        "of underinvestment. Capital rank averages sector percentiles on R&D and capex\n"
+        "intensity; companies with no usable fact are excluded, not scored zero.",
+        color=SLATE,
+        fontsize=7.5,
+        linespacing=1.5,
+        va="top",
+    )
+    _footer(fig, 5, "R&D and capex are total company figures, not AI-specific spend.")
+    pdf.savefig(fig)
+    plt.close(fig)
+
+
 def _page_method(pdf: PdfPages, scores: pd.DataFrame, filings: pd.DataFrame) -> None:
     fig = plt.figure(figsize=(8.27, 11.69))
     _title(fig, "Method & limits", "How to read this responsibly")
@@ -384,7 +564,7 @@ def _page_method(pdf: PdfPages, scores: pd.DataFrame, filings: pd.DataFrame) -> 
         color=TEAL,
         fontsize=8,
     )
-    _footer(fig, 5, "Nexus is a research instrument, not investment advice.")
+    _footer(fig, 6, "Nexus is a research instrument, not investment advice.")
     pdf.savefig(fig)
     plt.close(fig)
 
@@ -395,6 +575,8 @@ def build_pdf(root: Path, config: dict[str, Any]) -> Path:
     filings = pd.read_csv(reports / "filings_manifest.csv")
     traj_path = reports / "company_trajectories.csv"
     trajectories = pd.read_csv(traj_path) if traj_path.exists() else pd.DataFrame()
+    fin_path = reports / "company_financials.csv"
+    financials = pd.read_csv(fin_path) if fin_path.exists() else pd.DataFrame()
 
     out_path = reports / "Nexus_Executive_Brief.pdf"
     with PdfPages(out_path) as pdf:
@@ -402,5 +584,6 @@ def build_pdf(root: Path, config: dict[str, Any]) -> Path:
         _page_leaderboard(pdf, scores)
         _page_signals(pdf, scores)
         _page_landscape(pdf, scores, trajectories)
+        _page_capital(pdf, scores, financials)
         _page_method(pdf, scores, filings)
     return out_path

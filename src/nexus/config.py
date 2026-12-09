@@ -44,8 +44,15 @@ def load_config(path: str | Path | None = None) -> dict[str, Any]:
         if csv_path.exists():
             frame = pd.read_csv(csv_path)
             if "cik" in frame.columns:
-                frame["cik"] = frame["cik"].apply(
-                    lambda value: str(int(value)).zfill(10) if pd.notna(value) else None
+                # Keep None as a real object value. Assigning it into a float
+                # column would silently turn it back into NaN.
+                frame["cik"] = pd.Series(
+                    [
+                        str(int(value)).zfill(10) if pd.notna(value) else None
+                        for value in frame["cik"]
+                    ],
+                    index=frame.index,
+                    dtype="object",
                 )
             config["companies"] = frame.to_dict(orient="records")
 

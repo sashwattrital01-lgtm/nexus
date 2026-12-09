@@ -49,6 +49,36 @@ Across five alternative weightings, the lowest Spearman rank correlation was **0
 The ten sampled Chinese issuers averaged **34.60**, and the 154 US issuers averaged **27.43**. Sector mix, filing structure and sample selection differ. The other six countries have one issuer each. These figures support choosing individual peers for a closer read. They do not support national estimates of AI investment. [Summary data](../reports/summary.json)
 
 
+## Capital vs. rhetoric
+
+Disclosure measures what a company says. A strategy review also needs to know whether the company can fund it. The v0.4 release joins each score to annual XBRL facts from the same SEC source: revenue, R&D, capital expenditure, operating income, net income and assets.
+
+The parser keeps only annual facts from 10-K, 20-F and 40-F filings, requires flow periods of roughly one year, deduplicates restatements by keeping the latest filed value, and selects the issuer's reporting currency before computing ratios. It never converts currencies. **168 of 171** issuers have usable revenue, covering **1,858 company-years**; **102** disclose R&D and **152** disclose capex. The remaining issuers either do not tag those concepts or have no annual filing.
+
+Capital rank averages each company's **sector percentile** on R&D intensity and capex intensity, using whichever facts exist. A company with no usable fact is excluded, not scored as zero. The AI score and capital rank are then compared:
+
+| Measure | Result |
+| --- | ---: |
+| Eligible companies with capital data | 149 of 160 (93.1%) |
+| Spearman rho, AI score vs. capital rank | −0.01 (p = 0.96) |
+| R&D facts available among those companies | 99 |
+| Capex facts available among those companies | 144 |
+
+The near-zero global correlation is the finding, not a failure. Disclosure and capital intensity are different axes. The quadrant split makes the difference legible:
+
+| Quadrant | Companies | Median AI score | Median R&D intensity | Median capex intensity |
+| --- | ---: | ---: | ---: | ---: |
+| Funded leaders | 40 | 38.31 | 18.0% | 4.9% |
+| Disclosure-led | 35 | 37.34 | 9.4% | 1.0% |
+| Capital-led, quiet | 40 | 21.81 | 8.0% | 5.9% |
+| Lagging | 34 | 21.48 | 2.7% | 2.6% |
+
+The relationship is not uniform across sectors. Within-sector rank correlations are **0.41** in Communication Services and **0.34** in Industrials, but **−0.14** in Financials, where R&D and capex are weak descriptions of AI capacity. The global figure mixes those regimes.
+
+Two outliers are worth a manual read. GoDaddy has the largest positive disclosure-minus-capital gap: top-decile AI disclosure, bottom-decile capital rank. Sempra is the mirror image: top-percentile capital intensity, bottom-quintile disclosure. Neither result proves that one company is underinvesting or the other is overclaiming. They identify where an analyst should look next.
+
+The limitation is structural. No issuer reports an **AI-specific** R&D or capex line. Total R&D and total capex are capacity proxies, and banks, insurers and utilities often lack one or both. Ratios above 200% are treated as missing rather than winsorized. The XBRL tag set changes over time, so the parser chooses the tag with the most recent annual fact instead of assuming one tag forever. [Capital table](../reports/capital_view.csv) · [Validation](../reports/validation_summary.md) · [Data card](DATA_CARD.md)
+
 ## From a ranking to a research workflow
 
 The v0.2 peer workspace makes the weighting check visible for individual companies. Across the baseline and five alternatives, Microsoft remains third, while AMD ranges from 11th to 37th. The overall Spearman correlation concealed that distinction. An analyst can now inspect the full scenario table before relying on a rank.

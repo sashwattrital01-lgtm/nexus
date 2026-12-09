@@ -15,6 +15,7 @@ import streamlit as st
 
 from nexus.config import load_config
 from nexus.dashboard.research import page_research
+from nexus.scoring.capital import capital_summary
 
 ROOT = Path(__file__).resolve().parents[3]
 REPORTS = ROOT / "reports"
@@ -74,6 +75,20 @@ def load_trajectories() -> pd.DataFrame:
     if not path.exists():
         return pd.DataFrame()
     return pd.read_csv(path)
+
+
+@st.cache_data(show_spinner=False)
+def load_capital() -> pd.DataFrame:
+    path = REPORTS / "capital_view.csv"
+    if path.exists():
+        return pd.read_csv(path)
+    financials = REPORTS / "company_financials.csv"
+    scores = load_scores()
+    if not financials.exists() or scores.empty:
+        return pd.DataFrame()
+    from nexus.scoring.capital import build_capital_view
+
+    return build_capital_view(scores, pd.read_csv(financials))
 
 
 def fmt_score(value: float) -> str:
@@ -406,6 +421,198 @@ def page_momentum(trajectories: pd.DataFrame) -> None:
     st.dataframe(losers, hide_index=True, width="stretch")
 
 
+def page_capital(scores: pd.DataFrame) -> None:
+    st.markdown(
+        '<div class="nx-kicker">Capital vs. rhetoric</div>', unsafe_allow_html=True
+    )
+    st.markdown(
+        '<div class="nx-title">Does AI disclosure track what companies spend?</div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        '<div class="nx-sub">Total R&amp;D and capex from SEC XBRL, set against the '
+        "filing-based AI score. These are capacity proxies, not disclosed AI budgets."
+        "</div>",
+        unsafe_allow_html=True,
+    )
+
+    view = load_capital()
+    if view.empty:
+        st.warning(
+            "No capital view found. Run `python scripts/build_financials.py` and "
+            "`python scripts/build_capital.py`."
+        )
+        return
+
+    summary = capital_summary(view)
+    col1, col2, col3, col4 = st.columns(4)
+    col1.metric(
+        "Linked / eligible",
+        summary["companies_with_capital"],
+        help=(
+            f"{summary['companies_with_capital']} of "
+            f"{summary['companies_eligible']} eligible companies have usable XBRL facts."
+        ),
+    )
+    col2.metric(
+        "Score vs capital",
+        f"{summary['spearman_score_vs_capital']:.2f}",
+        help="Spearman rank correlation across linked companies.",
+    )
+    col3.metric(
+        "Funded leaders",
+        summary["quadrants"]["Funded leaders"]["count"],
+        help="Above median AI score and above median capital rank.",
+    )
+    col4.metric(
+        "Disclosure-led",
+        summary["quadrants"]["Disclosure-led"]["count"],
+        help="Above median AI score, below median capital rank.",
+    )
+
+    st.markdown(
+        '<div class="nx-warn">The near-zero rank correlation is the finding: what '
+        "a company says about AI and what it spends on R&amp;D or capex are different "
+        "axes. R&amp;D and capex are total company figures, never AI-specific.</div>",
+        unsafe_allow_html=True,
+    )
+
+    plotted = view[view["has_capital_data"]].copy()
+    colors = {
+        "Funded leaders": TEAL,
+        "Disclosure-led": AMBER,
+        "Capital-led, quiet": "#0284C7",
+        "Lagging": SLATE,
+    }
+
+    controls = st.columns([2, 2, 3])
+    quadrant = controls[0].selectbox(
+        "Quadrant",
+        options=["All quadrants", *colors],
+    )
+    sectors = controls[1].multiselect(
+        "Sector",
+        options=sorted(plotted["sector"].unique()),
+        default=[],
+        placeholder="All sectors",
+    )
+    search = controls[2].text_input("Ticker or company", placeholder="e.g. BABA")
+
+    filtered = plotted
+    if quadrant != "All quadrants":
+        filtered = filtered[filtered["quadrant"] == quadrant]
+    if sectors:
+        filtered = filtered[filtered["sector"].isin(sectors)]
+    if search:
+        needle = search.strip().lower()
+        filtered = filtered[
+            filtered["ticker"].str.lower().str.contains(needle, regex=False)
+            | filtered["name"].str.lower().str.contains(needle, regex=False)
+        ]
+
+    fig = px.scatter(
+        filtered,
+        x="ai_strategy_score",
+        y="capital_rank",
+        color="quadrant",
+        color_discrete_map=colors,
+        hover_name="ticker",
+        hover_data={
+            "name": True,
+            "sector": True,
+            "ai_strategy_score": ":.1f",
+            "capital_rank": ":.2f",
+            "fin_rnd_intensity": ":.1%",
+            "fin_capex_intensity": ":.1%",
+            "quadrant": False,
+        },
+        labels={
+            "ai_strategy_score": "AI Strategy Score",
+            "capital_rank": "Capital rank (0–1)",
+            "quadrant": "Quadrant",
+            "fin_rnd_intensity": "R&D / revenue",
+            "fin_capex_intensity": "Capex / revenue",
+        },
+    )
+    fig.add_vline(
+        x=summary["score_cut"], line_width=1, line_dash="dash", line_color=GRID
+    )
+    fig.add_hline(y=0.5, line_width=1, line_dash="dash", line_color=GRID)
+    fig.update_traces(marker={"size": 11, "opacity": 0.85, "line_width": 0})
+    fig.update_layout(
+        height=430,
+        margin={"l": 80, "r": 10, "t": 10, "b": 10},
+        plot_bgcolor="white",
+        paper_bgcolor="white",
+        font={"color": INK},
+        legend_title_text="",
+        legend={"orientation": "h", "y": -0.14},
+    )
+    fig.update_yaxes(range=[-0.02, 1.02], gridcolor=GRID)
+    fig.update_xaxes(gridcolor=GRID)
+    st.plotly_chart(fig, width="stretch")
+
+    st.markdown('<div class="nx-section">Company detail</div>', unsafe_allow_html=True)
+    table = filtered.sort_values("ai_strategy_score", ascending=False).copy()
+    table["R&D / revenue"] = table["fin_rnd_intensity"] * 100
+    table["Capex / revenue"] = table["fin_capex_intensity"] * 100
+    table["Capital rank"] = table["capital_rank"].round(2)
+    table = table[
+        [
+            "ticker",
+            "name",
+            "ai_strategy_score",
+            "Capital rank",
+            "R&D / revenue",
+            "Capex / revenue",
+        ]
+    ]
+    table.columns = [
+        "Ticker",
+        "Company",
+        "AI score",
+        "Capital rank",
+        "R&D %",
+        "Capex %",
+    ]
+    st.dataframe(
+        table,
+        hide_index=True,
+        width="stretch",
+        column_config={
+            "Ticker": st.column_config.TextColumn(width=65),
+            "Company": st.column_config.TextColumn(width=150),
+            "AI score": st.column_config.NumberColumn(format="%.1f", width=70),
+            "Capital rank": st.column_config.NumberColumn(format="%.2f", width=75),
+            "R&D %": st.column_config.NumberColumn(format="%.1f", width=75),
+            "Capex %": st.column_config.NumberColumn(format="%.1f", width=75),
+        },
+    )
+    st.caption(
+        "R&D % and Capex % are ratios to revenue. `None` means the issuer did "
+        "not tag that concept; it is not zero."
+    )
+
+    with st.expander("How capital rank is built"):
+        st.markdown(
+            """
+Capital rank averages each company's **sector percentile** on R&D intensity
+and capex intensity, using whichever facts are disclosed. Sectors with fewer
+than five peers fall back to the global percentile. Companies with no usable
+XBRL fact are excluded, not scored as zero.
+
+- **Funded leaders**: above the score median and above 0.5 capital rank.
+- **Disclosure-led**: above the score median, below 0.5 capital rank.
+- **Capital-led, quiet**: below the score median, above 0.5 capital rank.
+- **Lagging**: below both.
+
+`R&D` is total research and development expense; `capex` is payments for
+property, plant and equipment. Neither is an AI-specific disclosure. Ratios
+are computed inside one currency and are never converted across currencies.
+"""
+        )
+
+
 def page_methodology(scores: pd.DataFrame) -> None:
     st.markdown('<div class="nx-kicker">Methodology</div>', unsafe_allow_html=True)
     st.markdown(
@@ -472,6 +679,7 @@ def main() -> None:
                 "Company detail",
                 "Competitive landscape",
                 "Disclosure momentum",
+                "Capital vs. rhetoric",
                 "Methodology",
             ],
         )
@@ -493,6 +701,8 @@ def main() -> None:
         page_landscape(scores)
     elif page == "Disclosure momentum":
         page_momentum(trajectories)
+    elif page == "Capital vs. rhetoric":
+        page_capital(scores)
     else:
         page_methodology(scores)
 

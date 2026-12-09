@@ -106,7 +106,31 @@ issuers?
 
 A detected heading can refer to the wrong section. The report separately counts filings with AI mentions in the detected span. An undetected section contributes zero MD&A mentions to the composite.
 
-## 7. Stability to universe changes
+## 7. Capital linkage check
+
+**Question:** Does disclosed AI strategy track the capacity to fund it?
+
+**Procedure:** Parse annual XBRL facts from the SEC `companyfacts` API for
+revenue, R&D and capex. Build within-sector intensity percentiles, average the
+available percentiles into a capital rank, and compute Spearman correlations
+between the AI score and that rank globally and by sector. Report coverage,
+quadrant counts and the companies at each extreme of the disclosure-minus-capital
+gap.
+
+**Pass criterion:** There is no pass/fail threshold. The check is descriptive:
+a high correlation would suggest the score partly measures firm size or
+investment capacity; a near-zero correlation supports the interpretation that
+disclosure and capital are separate constructs. Either result must be reported.
+
+**Current result:** 149 of 160 eligible companies linked; global ρ = −0.01
+(p = 0.96); quadrant counts 40 / 35 / 40 / 34. Within-sector correlations range
+from −0.14 (Financials) to 0.41 (Communication Services).
+
+**Known artefact:** R&D and capex are total-company figures and no issuer tags
+AI-specific spending. The check cannot distinguish AI investment from other
+capital allocation.
+
+## 8. Stability to universe changes
 
 **Question:** How much do percentiles move when the sample changes?
 

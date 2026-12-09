@@ -84,6 +84,45 @@ same counts.
 Exact filing and character counts are reported in `reports/validation_summary.md`
 and the README after each pipeline run.
 
+## XBRL financial facts
+
+The capital view uses a second SEC source: the XBRL `companyfacts` API at
+`https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json`. It supplies the
+issuer-reported values behind the revenue, R&D, capex, operating income, net
+income and assets columns.
+
+| Item | Value |
+| --- | --- |
+| Source | SEC XBRL `companyfacts` API |
+| Issuers with revenue | 168 of 171 |
+| Company-years parsed | 1,858 |
+| Issuers with R&D | 102 |
+| Issuers with capex | 152 |
+| Issuers with both | 97 |
+| Reporting currencies | USD 155, CNY 9, EUR 3, TWD 1 |
+| Committed panel | `reports/company_financials_panel.csv` |
+| Latest-fact snapshot | `reports/company_financials.csv` |
+
+Selection rules:
+
+1. Keep only facts from annual forms (`10-K`, `20-F`, `40-F`) and their
+   amendments.
+2. Keep flow facts whose period is roughly one year (350-380 days); point-in-time
+   facts such as assets use the fiscal-year-end instant.
+3. Deduplicate restatements by keeping the most recently filed value for the
+   same concept and period.
+4. Choose the reporting currency used by the latest annual revenue fact. Never
+   convert between currencies.
+5. Try a documented ordered list of US-GAAP and IFRS tags per concept and keep
+   the tag with the most recent annual fact.
+6. Treat a ratio above 200% as missing rather than winsorizing it.
+
+**Proxy limitation.** No issuer tags an AI-specific R&D or AI capex line. The
+capital view uses **total company** R&D and capex, which describe capacity to
+fund a strategy, not spending on AI. Banks, insurers and utilities frequently
+lack one or both tags. Companies without a usable fact are excluded from the
+capital view, not scored zero.
+
 ## Known biases and limitations
 
 - **Survivorship bias.** The S&P 500 list reflects current membership. Companies
@@ -100,8 +139,18 @@ and the README after each pipeline run.
 - **Vintage bias.** The latest filing describes the prior fiscal year (fiscal
   2025 for December year-end companies); annual reports are a lagging indicator
   by construction.
-- **No restatement handling.** Amended annual reports (`10-K/A`, `20-F/A`) are
-  not selected because only base forms are configured.
+- **No restatement handling in the text corpus.** Amended annual reports
+  (`10-K/A`, `20-F/A`) are not selected because only base forms are configured.
+  The XBRL panel **does** deduplicate restatements by keeping the latest filed
+  value for a period.
+- **Financial tag heterogeneity.** XBRL concepts differ by issuer, industry and
+  taxonomy year. A missing concept can reflect tagging practice rather than an
+  absence of the underlying activity.
+- **Total-company proxies.** R&D and capex intensities describe the whole firm,
+  not an AI program. They should not be read as AI budgets.
+- **Currency boundary.** Ratios are computed within one reporting currency and
+  never converted, so cross-currency intensity comparisons rely on ratios, not
+  on dollar levels.
 
 ## Privacy and ethics
 
@@ -120,6 +169,8 @@ $env:PYTHONPATH = "src"
 python scripts/download_data.py --config configs/base.yaml
 python scripts/build_features.py --config configs/base.yaml
 python scripts/train_model.py --config configs/base.yaml
+python scripts/build_financials.py --workers 6
+python scripts/build_capital.py
 ```
 
 Raw text is git-ignored to keep the repository small. Re-running the download

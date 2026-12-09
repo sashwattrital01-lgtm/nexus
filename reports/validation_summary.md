@@ -47,6 +47,33 @@ Retaining 153 companies (random seed 42) gave a rank correlation of 1.000 on ove
 | spearman_score_vs_governance_mentions | 0.466 |
 | spearman_disclosure_vs_item7_mentions | 0.530 |
 
+## Capital versus disclosure
+
+- Eligible companies with capital data: **149 of 160** (93.1%)
+- R&D facts available: **99**
+- Capex facts available: **144**
+- Spearman rank correlation between AI score and capital rank: **-0.005** (p = 0.956)
+
+| Quadrant | Companies | Median score | Median R&D intensity | Median capex intensity |
+| --- | ---: | ---: | ---: | ---: |
+| Funded leaders | 40 | 38.3 | 18.0% | 4.9% |
+| Disclosure-led | 35 | 37.3 | 9.4% | 1.0% |
+| Capital-led, quiet | 40 | 21.8 | 8.0% | 5.9% |
+| Lagging | 34 | 21.5 | 2.7% | 2.6% |
+
+Within-sector rank correlations (sectors with at least 8 companies):
+
+| Sector | Spearman rho |
+| --- | ---: |
+| Communication Services | 0.413 |
+| Consumer Discretionary | -0.045 |
+| Financials | -0.136 |
+| Health Care | 0.229 |
+| Industrials | 0.344 |
+| Information Technology | 0.053 |
+
+R&D and capex are **total company** figures from SEC XBRL, not AI-specific spend. A near-zero global correlation means the disclosure score and capital intensity are different axes; it does not mean AI investment is absent.
+
 ## Manual review set
 
 ### Top 10

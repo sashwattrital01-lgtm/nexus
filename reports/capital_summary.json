@@ -1,0 +1,154 @@
+{
+  "companies_eligible": 160,
+  "companies_with_capital": 149,
+  "coverage": 0.9313,
+  "score_cut": 29.25,
+  "capital_cut": 0.5,
+  "spearman_score_vs_capital": -0.005,
+  "spearman_p_value": 0.956,
+  "within_sector_spearman": {
+    "Communication Services": 0.413,
+    "Consumer Discretionary": -0.045,
+    "Financials": -0.136,
+    "Health Care": 0.229,
+    "Industrials": 0.344,
+    "Information Technology": 0.053
+  },
+  "quadrants": {
+    "Funded leaders": {
+      "count": 40,
+      "median_score": 38.31,
+      "median_rnd_intensity": 0.1802,
+      "median_capex_intensity": 0.049,
+      "examples": [
+        "META",
+        "SAP",
+        "MSFT",
+        "BIDU",
+        "FTNT"
+      ]
+    },
+    "Disclosure-led": {
+      "count": 35,
+      "median_score": 37.34,
+      "median_rnd_intensity": 0.0936,
+      "median_capex_intensity": 0.0098,
+      "examples": [
+        "BABA",
+        "PLTR",
+        "ADBE",
+        "NVDA",
+        "ACN"
+      ]
+    },
+    "Capital-led, quiet": {
+      "count": 40,
+      "median_score": 21.81,
+      "median_rnd_intensity": 0.0797,
+      "median_capex_intensity": 0.0585,
+      "examples": [
+        "AMZN",
+        "KEYS",
+        "SWKS",
+        "SOLV",
+        "TSM"
+      ]
+    },
+    "Lagging": {
+      "count": 34,
+      "median_score": 21.48,
+      "median_rnd_intensity": 0.0273,
+      "median_capex_intensity": 0.0262,
+      "examples": [
+        "TPR",
+        "VRSN",
+        "JBL",
+        "CNC",
+        "FOX"
+      ]
+    }
+  },
+  "most_disclosure_heavy": [
+    {
+      "ticker": "GDDY",
+      "name": "GoDaddy",
+      "ai_strategy_score": 42.72715989231216,
+      "capital_rank": 0.09090909090909091,
+      "disclosure_gap": 0.8267379679144384
+    },
+    {
+      "ticker": "ADBE",
+      "name": "Adobe Inc.",
+      "ai_strategy_score": 45.43785937568189,
+      "capital_rank": 0.14545454545454545,
+      "disclosure_gap": 0.8074866310160425
+    },
+    {
+      "ticker": "ACN",
+      "name": "Accenture",
+      "ai_strategy_score": 43.312930642616045,
+      "capital_rank": 0.12832167832167832,
+      "disclosure_gap": 0.8069724393253805
+    },
+    {
+      "ticker": "ACGL",
+      "name": "Arch Capital Group",
+      "ai_strategy_score": 42.616124471505024,
+      "capital_rank": 0.18181818181818182,
+      "disclosure_gap": 0.7299465240641709
+    },
+    {
+      "ticker": "SMCI",
+      "name": "Supermicro",
+      "ai_strategy_score": 37.31814552212921,
+      "capital_rank": 0.0652097902097902,
+      "disclosure_gap": 0.7053784450843275
+    }
+  ],
+  "most_capital_heavy": [
+    {
+      "ticker": "SRE",
+      "name": "Sempra",
+      "ai_strategy_score": 17.722088795474033,
+      "capital_rank": 0.9930555555555556,
+      "disclosure_gap": -0.8254084967320262
+    },
+    {
+      "ticker": "FE",
+      "name": "FirstEnergy",
+      "ai_strategy_score": 17.225635893504716,
+      "capital_rank": 0.9444444444444444,
+      "disclosure_gap": -0.788562091503268
+    },
+    {
+      "ticker": "DLTR",
+      "name": "Dollar Tree",
+      "ai_strategy_score": 21.806125042961018,
+      "capital_rank": 1.0,
+      "disclosure_gap": -0.7
+    },
+    {
+      "ticker": "EVRG",
+      "name": "Evergy",
+      "ai_strategy_score": 21.806125042961018,
+      "capital_rank": 0.9791666666666666,
+      "disclosure_gap": -0.6791666666666667
+    },
+    {
+      "ticker": "VRTX",
+      "name": "Vertex Pharmaceuticals",
+      "ai_strategy_score": 16.911170484699685,
+      "capital_rank": 0.8055555555555556,
+      "disclosure_gap": -0.6643790849673203
+    }
+  ],
+  "rnd_available": 99,
+  "capex_available": 144,
+  "currency_mix": {
+    "USD": 136,
+    "CNY": 9,
+    "EUR": 3,
+    "TWD": 1
+  },
+  "caveat": "R&D and capex are total company figures, not AI-specific spend. Cross-currency ratios are within-company and never converted."
+}

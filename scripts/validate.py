@@ -22,6 +22,7 @@ import pandas as pd
 from scipy.stats import spearmanr
 
 from nexus.config import load_config, project_root
+from nexus.scoring.capital import build_capital_view, capital_summary
 from nexus.scoring.composite import compute_company_scores
 from nexus.scoring.sensitivity import weight_scenarios
 
@@ -132,6 +133,15 @@ def main() -> None:
         "sectors": sorted(baseline["sector"].unique().tolist()),
     }
 
+    # --- Capital versus disclosure -----------------------------------------
+    reports_dir = root / "reports"
+    financials_path = reports_dir / "company_financials.csv"
+    capital = None
+    if financials_path.exists():
+        financials = pd.read_csv(financials_path)
+        capital_view = build_capital_view(baseline, financials)
+        capital = capital_summary(capital_view)
+
     # --- Form asymmetry -----------------------------------------------------
     form_asymmetry = []
     for form, group in signals.groupby("form"):
@@ -155,11 +165,11 @@ def main() -> None:
         "form_asymmetry": form_asymmetry,
         "weight_sensitivity_spearman": sensitivity,
         "construct_checks_spearman": construct_checks,
+        "capital_checks": capital,
         "top_10": top.to_dict(orient="records"),
         "bottom_10": bottom.to_dict(orient="records"),
     }
 
-    reports_dir = root / "reports"
     reports_dir.mkdir(parents=True, exist_ok=True)
     (reports_dir / "validation_report.json").write_text(
         json.dumps(report, indent=2), encoding="utf-8"
@@ -222,6 +232,64 @@ def main() -> None:
     ]
     for name, value in construct_checks.items():
         lines.append(f"| {name} | {value:.3f} |")
+
+    if capital:
+        lines += [
+            "",
+            "## Capital versus disclosure",
+            "",
+            (
+                f"- Eligible companies with capital data: **{capital['companies_with_capital']} "
+                f"of {capital['companies_eligible']}** "
+                f"({capital['coverage']:.1%})"
+            ),
+            f"- R&D facts available: **{capital['rnd_available']}**",
+            f"- Capex facts available: **{capital['capex_available']}**",
+            (
+                "- Spearman rank correlation between AI score and capital rank: "
+                f"**{capital['spearman_score_vs_capital']:.3f}** "
+                f"(p = {capital['spearman_p_value']:.3f})"
+            ),
+            "",
+            "| Quadrant | Companies | Median score | Median R&D intensity | Median capex intensity |",
+            "| --- | ---: | ---: | ---: | ---: |",
+        ]
+        for label, row in capital["quadrants"].items():
+            rnd = (
+                f"{row['median_rnd_intensity']:.1%}"
+                if row.get("median_rnd_intensity") is not None
+                else "n/a"
+            )
+            capex = (
+                f"{row['median_capex_intensity']:.1%}"
+                if row.get("median_capex_intensity") is not None
+                else "n/a"
+            )
+            lines.append(
+                f"| {label} | {row['count']} | {row['median_score']:.1f} | "
+                f"{rnd} | {capex} |"
+            )
+
+        if capital["within_sector_spearman"]:
+            lines += [
+                "",
+                "Within-sector rank correlations (sectors with at least 8 companies):",
+                "",
+                "| Sector | Spearman rho |",
+                "| --- | ---: |",
+            ]
+            for sector, rho in capital["within_sector_spearman"].items():
+                lines.append(f"| {sector} | {rho:.3f} |")
+
+        lines += [
+            "",
+            (
+                "R&D and capex are **total company** figures from SEC XBRL, not "
+                "AI-specific spend. A near-zero global correlation means the "
+                "disclosure score and capital intensity are different axes; it "
+                "does not mean AI investment is absent."
+            ),
+        ]
 
     lines += [
         "",

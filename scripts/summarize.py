@@ -23,6 +23,8 @@ def main() -> None:
     trajectories = pd.read_csv(reports / "company_trajectories.csv")
     manifest = pd.read_csv(reports / "filings_manifest.csv")
     validation = json.loads((reports / "validation_report.json").read_text())
+    capital_path = reports / "capital_summary.json"
+    capital = json.loads(capital_path.read_text()) if capital_path.exists() else None
 
     eligible = scores[scores["eligible"]]
     china = scores[scores["country"] == "CN"]
@@ -74,6 +76,7 @@ def main() -> None:
         "weight_sensitivity": validation["weight_sensitivity_spearman"],
         "construct_checks": validation["construct_checks_spearman"],
         "form_asymmetry": validation.get("form_asymmetry", []),
+        "capital": capital,
     }
 
     print(json.dumps(summary, indent=2))

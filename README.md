@@ -4,10 +4,10 @@
 
 ### Global AI Strategy & Competitive Intelligence
 
-**A filing-based comparison of AI disclosure at 170 public companies, with a scorecard and links to the underlying reports.**
+**A filing-based comparison of AI disclosure at 170 public companies, linked to SEC financial facts and traceable to the underlying reports.**
 
 [![CI](https://github.com/sashwattrital01-lgtm/nexus/actions/workflows/ci.yml/badge.svg)](https://github.com/sashwattrital01-lgtm/nexus/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.3.0-0F766E.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.4.0-0F766E.svg)](CHANGELOG.md)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0F766E.svg)](https://www.python.org/)
 [![Data](https://img.shields.io/badge/data-SEC%20EDGAR-0F766E.svg)](docs/DATA_CARD.md)
 [![Streamlit](https://img.shields.io/badge/app-Streamlit-0F766E.svg)](src/nexus/dashboard/app.py)
@@ -17,7 +17,7 @@
 
 </div>
 
-> Which competitors deserve a closer read before a strategy review? Nexus ranks their latest annual filings by AI language and lets an analyst inspect the filing behind each score.
+> Which competitors deserve a closer read before a strategy review? Nexus ranks their latest annual filings by AI language, adds SEC financial facts, and lets an analyst inspect the filing behind each score.
 
 ![Nexus cockpit](docs/assets/dashboard.png)
 
@@ -35,10 +35,12 @@
 | Top company | **META** | Meta Platforms, score 71.41 |
 | Median score | **27.17** | Sample-relative |
 | Weight sensitivity | **0.990** | Minimum Spearman ρ across 5 alternative weightings |
-| Tests | **36** | Config, ingestion, NLP, scoring and release-artifact checks |
+| Capital linkage | **149 of 160** | Eligible companies with usable SEC XBRL revenue and R&D or capex facts |
+| Score vs. capital | **−0.01** | Spearman ρ between AI score and sector-relative capital rank |
+| Tests | **46** | Config, ingestion, XBRL, NLP, capital, scoring and release-artifact checks |
 | Data cost | **$0** | Public SEC EDGAR; no API key |
 
-**Scope:** 170 scored companies · 828 annual filings · 5 filing years · 6 cockpit views · 5-page PDF. The score measures **what the company disclosed**. Capability and financial impact require separate evidence.
+**Scope:** 170 scored companies · 828 annual filings · 5 filing years · 7 cockpit views · 6-page PDF. The score measures **what the company disclosed**; the capital view adds **what it spent on total R&D and capex**. Neither is an AI-specific budget. Capability and financial impact still require separate evidence.
 
 ---
 
@@ -66,7 +68,9 @@ Nexus answers those questions with a four-stage pipeline:
    counts for Business, Risk Factors, and MD&A.
 3. **Score** each company on four normalized signals and rank it globally and
    within its sector.
-4. **Explain** the result in a six-view cockpit, a five-page PDF, and a
+4. **Link capital** — join SEC XBRL revenue, R&D and capex facts to each score
+   and place companies in a disclosure-versus-capital quadrant.
+5. **Explain** the result in a seven-view cockpit, a six-page PDF, and a
    validation report.
 
 ---
@@ -99,6 +103,25 @@ AMD records the largest increase in AI mentions per 100,000 characters (**5.2 �
 
 All five alternative weightings produced rank correlations of at least **0.990** when rounded to three decimals. The score also correlates strongly with raw AI mentions (ρ = **0.984**). Filing length, risk language and section detection therefore matter when interpreting a rank. [Validation results](reports/validation_summary.md)
 
+## Capital vs. rhetoric
+
+Disclosure is not spending. Nexus now joins each score to annual revenue, R&D and capex from the SEC XBRL `companyfacts` API, then ranks capital intensity **within sector**. Across the **149 eligible companies with usable facts**, the AI score and capital rank are essentially uncorrelated (Spearman ρ = **−0.01**, p = 0.96). Disclosure and capital are different axes.
+
+| Quadrant | Companies | Median AI score | Median R&D / revenue | Median capex / revenue |
+|---|---:|---:|---:|---:|
+| Funded leaders | 40 | 38.3 | 18.0% | 4.9% |
+| Disclosure-led | 35 | 37.3 | 9.4% | 1.0% |
+| Capital-led, quiet | 40 | 21.8 | 8.0% | 5.9% |
+| Lagging | 34 | 21.5 | 2.7% | 2.6% |
+
+The quadrants illustrate the point. **Funded leaders** such as Meta, SAP and Microsoft combine above-median disclosure with above-median capital intensity. **Disclosure-led** companies such as Alibaba, Palantir and Adobe score high while sitting below the capital median. **Capital-led, quiet** companies such as Amazon, Keysight and TSMC deploy measurable inputs with less AI narrative. GoDaddy has the largest positive gap: top-decile disclosure, bottom-decile capital rank. Sempra is the mirror image.
+
+**The caveat is the method.** No issuer tags AI-specific R&D or AI capex. These are **total company** figures, used as capacity proxies. Ratios are computed inside one reporting currency and never converted. Companies with no usable XBRL fact are excluded, not scored zero. Within-sector correlations are stronger in Communication Services (0.41) and Industrials (0.34) and slightly negative in Financials (−0.14). [Capital table](reports/capital_view.csv) · [Validation](reports/validation_summary.md) · [Data card](docs/DATA_CARD.md)
+
+![Capital vs. rhetoric cockpit view](docs/assets/capital.png)
+
+*The capital view: 149 linked companies, the near-zero rank correlation, four quadrants, and the company-level ratios behind them.*
+
 ---
 
 ## How the score works
@@ -128,7 +151,9 @@ score; excluding it is the honest choice. See
 
 **What the score is not:** a measure of AI capability, revenue impact, model
 quality, or stock returns. It is a measure of what a company tells regulators,
-normalized against its peers. The dashboard says this in every view.
+normalized against its peers. The capital rank is a **separate** view built from
+total R&D and capex; it is not part of the score and not an AI budget. The
+dashboard says both things in every view.
 
 ---
 
@@ -139,6 +164,7 @@ normalized against its peers. The dashboard says this in every view.
 | [SEC EDGAR company tickers](https://www.sec.gov/files/company_tickers.json) | ~10,000 issuers | Ticker → CIK mapping |
 | [SEC submissions API](https://data.sec.gov/submissions/) | Per company | Filing index and accession numbers |
 | [SEC Archives](https://www.sec.gov/edgar) | Per filing | 10-K / 20-F / 40-F primary documents |
+| [SEC XBRL company facts](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | 168 of 171 issuers | Revenue, R&D, capex, operating income, net income, assets |
 | [S&P 500 constituent list](https://en.wikipedia.org/wiki/List_of_S%26P_500_companies) | 503 companies | Stratified universe + CIKs |
 
 The universe is **stratified, not exhaustive**: a fixed-seed sample across 11
@@ -163,6 +189,8 @@ than accuracy:
   rankings with Spearman's ρ.
 - **Construct checks** — does the score correlate with the raw mention counts it
   claims to aggregate?
+- **Capital checks** — does the score track disclosed R&D or capex intensity?
+  The near-zero correlation is reported, not hidden.
 - **Manual audit** — read the top and bottom companies for keyword stuffing.
 - **Coverage audit** — configured vs scored companies, forms, years, and
   ineligible firms.
@@ -187,6 +215,10 @@ python scripts/validate.py --config configs/base.yaml
 python scripts/evaluate_passages.py
 python scripts/make_report.py --config configs/base.yaml
 python scripts/summarize.py
+
+# Rebuild the capital view from SEC XBRL (reuses cached company facts)
+python scripts/build_financials.py --workers 6
+python scripts/build_capital.py
 
 # Cockpit
 python -m streamlit run src/nexus/dashboard/app.py
@@ -215,15 +247,15 @@ nexus/
 │   ├── raw/               filing text (git-ignored) + manifest
 │   └── processed/         nlp_signals.parquet
 ├── docs/                  data card, model card, validation, business case, ADRs
-├── reports/               scorecard, trajectories, validation, PDF, manifest
-├── scripts/               universe, download, features, train, validate, report
+├── reports/               scorecard, capital panel, validation, PDF, manifest
+├── scripts/               universe, download, features, XBRL, capital, train, validate, report
 ├── src/nexus/
-│   ├── data/              SEC ingestion
+│   ├── data/              SEC ingestion + XBRL company facts
 │   ├── nlp/               section + keyword extraction
-│   ├── scoring/           composite index
+│   ├── scoring/           composite index + capital view
 │   ├── reporting/         PDF builder
 │   └── dashboard/         Streamlit cockpit
-├── tests/                 36 tests
+├── tests/                 46 tests
 ├── Dockerfile
 ├── Makefile
 └── run.ps1
@@ -238,7 +270,8 @@ nexus/
 3. **Company detail** — score, percentiles, signal breakdown, raw counts.
 4. **Competitive landscape** — mean score by sector and country, US vs China.
 5. **Disclosure momentum** — largest movers between first and last year.
-6. **Methodology** — formula, data sources, and explicit limits.
+6. **Capital vs. rhetoric** — SEC XBRL R&D and capex against the AI score, with quadrant filters and a company table.
+7. **Methodology** — formula, data sources, and explicit limits.
 
 ---
 
@@ -246,7 +279,7 @@ nexus/
 
 1. **Independently validate passage labels.** Have two reviewers label a fresh issuer holdout using the pilot rubric. Report reviewer agreement and examine errors by filing form.
 2. **Run the analyst trial.** Recruit participants for the two source-linked briefing tasks. Compare paired time and citation quality and publish the anonymized findings.
-3. **Add financial context.** Link entity-wide revenue, R&D and capital-expenditure facts by accession and reporting period. Check units and fiscal calendars before comparisons. SEC supplies company submissions and XBRL APIs. [SEC API documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
+3. **Deepen the capital view.** Test segment revenue, operating cash flow and PP&E notes as alternative denominators; separate maintenance capex from expansion capex where the filing permits; and manually spot-check every ratio above 100%. XBRL tags vary by issuer and fiscal calendar. [SEC API documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
 4. **Expand only after those checks.** Add semantic passage classification and a hosted demo with corpus freshness monitoring. Evaluate new methods against the keyword baseline on the held-out companies.
 
 ## Longer-term extensions

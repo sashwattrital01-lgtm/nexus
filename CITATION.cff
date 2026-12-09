@@ -4,7 +4,7 @@ title: "Nexus: Global AI Strategy & Competitive Intelligence"
 abstract: "A reproducible platform that compares public companies on disclosed AI strategy depth using SEC EDGAR 10-K, 20-F, and 40-F annual filings, a transparent keyword and section-level NLP pipeline, and a weighted composite index across four active signals."
 authors:
   - name: "Nexus Project"
-version: 0.3.0
+version: 0.4.0
 date-released: 2026-12-08
 license: MIT
 keywords:

@@ -21,6 +21,7 @@ data/raw/*
 data/processed/*
 !data/processed/.gitkeep
 !data/processed/nlp_signals.parquet
+data/*.log
 reports/figures/pdf/
 reports/page[0-9]*.png
 reports/*.parquet

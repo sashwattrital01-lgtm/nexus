@@ -1,0 +1,20 @@
+{
+  "companies_requested": 171,
+  "companies_with_revenue": 168,
+  "company_years": 1858,
+  "latest_year_range": [
+    2024,
+    2026
+  ],
+  "with_rnd": 102,
+  "with_capex": 152,
+  "with_both": 97,
+  "currencies": {
+    "USD": 155,
+    "CNY": 9,
+    "EUR": 3,
+    "TWD": 1
+  },
+  "missing_cik": [],
+  "failures": []
+}

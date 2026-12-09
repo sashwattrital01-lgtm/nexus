@@ -18,6 +18,7 @@ work without reading the source code first.
 - [ADR 0001](adr/0001-sec-edgar-primary-source.md) — SEC EDGAR as the primary source.
 - [ADR 0002](adr/0002-deterministic-keyword-nlp.md) — deterministic NLP over an LLM.
 - [ADR 0003](adr/0003-exclude-placeholder-signals.md) — no placeholder signals in the score.
+- [ADR 0004](adr/0004-capital-view-separate-from-score.md) — capital is a separate capacity view, not part of the score.
 
 ## Reproduce
 
@@ -26,6 +27,8 @@ $env:PYTHONPATH = "src"
 python scripts/download_data.py --config configs/base.yaml
 python scripts/build_features.py --config configs/base.yaml
 python scripts/train_model.py --config configs/base.yaml
+python scripts/build_financials.py --workers 6
+python scripts/build_capital.py
 python scripts/validate.py --config configs/base.yaml
 python -m streamlit run src/nexus/dashboard/app.py
 ```

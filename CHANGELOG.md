@@ -4,6 +4,31 @@ All notable changes to Nexus are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-08
+
+### Added
+
+- SEC XBRL `companyfacts` ingestion for revenue, R&D, capex, operating income,
+  net income and assets, with annual-period filtering, restatement deduplication
+  and reporting-currency selection (`168` issuers, `1,858` company-years).
+- A sector-relative capital rank, disclosure-minus-capital gap and four strategy
+  quadrants. Across `149` eligible companies with usable facts, the AI score and
+  capital rank are essentially uncorrelated (Spearman rho `-0.01`, p `0.96`).
+- A seventh cockpit view, **Capital vs. rhetoric**, with quadrant and sector
+  filters, a company table and an explicit proxy caveat.
+- A sixth PDF page linking AI disclosure to R&D and capex intensity.
+- Capital checks in `reports/validation_summary.md` and `summary.json`.
+- ADR 0004 recording the decision to keep capital outside the score and label
+  R&D and capex as total-company proxies.
+- Ten new tests covering XBRL parsing, currency selection, ratio caps and the
+  capital view (`46` tests total).
+
+### Fixed
+
+- Impossible CIKs from the universe CSV are now preserved as `None` instead of
+  becoming `NaN`, and the financial build resolves missing CIKs through the SEC
+  ticker map.
+
 ## [0.3.0] - 2026-12-08
 
 - Added a labelled passage pilot with an issuer holdout, keyword and source-order baselines, uncertainty estimates and source-linked error analysis.
